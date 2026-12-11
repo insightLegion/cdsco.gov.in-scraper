@@ -26,11 +26,12 @@ def key(name):
 def main(data, bids):
     data = Path(data)
     makers = {}
-    for f in sorted(data.glob("nsq/*.jsonl")):
+    for f in sorted(data.glob("nsq/*.jsonl")) + sorted(data.glob("nsq-pdf/*.jsonl")):     # the PDF rows: 2013 to 2018
         for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
-            k = key(r["manufacturer_name"])
+            name = r.get("manufacturer_name") or re.sub(r"^\s*M/?s\.?\s*", "", (r.get("manufactured_by") or "").split(",")[0])
+            k = key(name)
             if len(k) >= 6:                                          # "NA", "Under Investigation" stay out
-                m = makers.setdefault(k, {"name": r["manufacturer_name"], "alerts": 0, "months": set()})
+                m = makers.setdefault(k, {"name": name.strip(), "alerts": 0, "months": set()})
                 m["alerts"] += 1
                 m["months"].add(r["month"])
     sites, devices, approvals, brands = {}, {}, {}, {}
