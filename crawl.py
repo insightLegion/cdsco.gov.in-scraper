@@ -334,6 +334,13 @@ def run(hub):
         raise
 
 
+def jsonl(rec):
+    """One JSON line, sorted keys. U+2028, U+2029 and U+0085 are escaped: str.splitlines() and old JavaScript break lines
+    on them (17 device rows have them)."""
+    return (json.dumps(rec, ensure_ascii=False, sort_keys=True).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+            .replace("\x85", "\\u0085") + "\n")
+
+
 def items(keys):
     return [{"key": k, "payload": family.payload(k)} for k in keys]
 
@@ -387,8 +394,7 @@ def github(out, keys):
                 for f in files:
                     f.parent.mkdir(parents=True, exist_ok=True)
                     rows = sorted(by_file.get(f, []), key=lambda r: r["id"])
-                    f.with_suffix(".tmp").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
-                                                             for r in rows), encoding="utf-8")
+                    f.with_suffix(".tmp").write_text("".join(map(jsonl, rows)), encoding="utf-8")
                     f.with_suffix(".tmp").replace(f)        # a cut run leaves no half file
             print(f"items done {len(hub.done)}, failed {len(hub.failed)}; records {hub.records}; counters {hub.counts}",
                   file=sys.stderr)

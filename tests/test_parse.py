@@ -1,4 +1,5 @@
 """Parsing tests on saved answers of cdscoonline.gov.in (cut to a few rows): fast, no network."""
+import json
 from pathlib import Path
 
 import pytest
@@ -143,3 +144,9 @@ def test_approvals():
         crawl.parse_approvals('{"iTotalRecords": 5, "aaData": []}', "2025")
     assert family.payload("approvals:2026@2026-W50") == {"kind": "approvals", "year": "2026"}
     assert family.recent("approvals:2026") and not family.recent("approvals:2018") and family.approval_keys()[-1] == "approvals:2018"
+
+
+def test_jsonl_lines():
+    line = crawl.jsonl({"b": "a b c\x85d", "a": "®"})
+    assert line.count("\n") == 1 and len(line.splitlines()) == 1 and line.startswith('{"a": "®"')
+    assert json.loads(line) == {"b": "a b c\x85d", "a": "®"}
