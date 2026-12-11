@@ -212,9 +212,9 @@ To run it each Monday, add this line with `crontab -e`:
 ```
 
 `tools/match_suppliers.py` reads `data/` and a CSV export of `ws_trideep.medproc.medcorp_bids`. It gives one row per firm
-name of the CDSCO lists: NSQ alerts, site licences, device licences, drug approvals, brand licence numbers, and awards
+name of the CDSCO lists: NSQ alerts (also the PDF rows of 2013 to 2018), site licences, device licences, drug approvals, brand licence numbers, and awards
 (`Accepted-AOC`) of the medical corporations. It matches on the name only, so each row is an indicator (lab rule 7), not
-a link. Its output stays out of this public repo. On 2026-12-11: 9,134 firm names, 1,136 of them with the name of an award
+a link. Its output stays out of this public repo. On 2026-12-11: 9,515 firm names, 1,148 of them with the name of an award
 winner.
 
 ## Decisions
