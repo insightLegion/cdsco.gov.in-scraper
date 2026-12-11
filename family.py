@@ -58,6 +58,7 @@ PROJECTS = [
         "target": "cdscoonline.gov.in",
         "env": {"SITE": SITE},
         "probe": f"{FAMILY}:cdscoonline.gov.in",
+        "proxy": "IN",                 # GitHub runners time out on this host (2026-12-11); the box and the hub proxies get 200
         "unit_label": "month", "record_label": "alert",
         "max_workers": 2, "threads": 1, "delay_ms": 2000,          # lab rule 4 for a new project
         "items": [{"key": f"{k}@{WEEK}" if recent(k) else k, "payload": payload(k)} for k in alert_keys()],
@@ -69,6 +70,7 @@ PROJECTS = [
         "target": "cdscoonline.gov.in",
         "env": {"SITE": SITE},
         "probe": f"{FAMILY}:cdscoonline.gov.in",
+        "proxy": "IN",                 # GitHub runners time out on this host (2026-12-11); the box and the hub proxies get 200
         "unit_label": "list", "record_label": "licence",
         "max_workers": 1, "threads": 1, "delay_ms": 2000,
         "items": [{"key": f"sites@{WEEK}", "payload": {"kind": "sites", "expected": 911}}],   # 911 rows on 2026-12-11
