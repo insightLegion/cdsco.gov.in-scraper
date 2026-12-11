@@ -35,8 +35,8 @@ What this means for the family:
 
 ## Projects and tasks
 
-One task, `crawl` (`crawl.py`), serves two projects (`family.py`). Both use the host `cdscoonline.gov.in`, with a health
-check on its small `reportingYears` call.
+One task, `crawl` (`crawl.py`), serves two projects (`family.py`). Both use the host `cdscoonline.gov.in` through the hub's
+Indian proxies (`proxy="IN"`), with a health check on its small `reportingYears` call.
 
 | Project | Queue item | Records |
 |---|---|---|
@@ -82,8 +82,9 @@ scrape-check --items 1 --project cdsco-manufacturing-sites  # the sites list
 python crawl.py --local nsq:2026-10                         # one item, records to stdout
 ```
 
-The site answers the box directly, so `myproxy` is not necessary. The `check` workflow runs the tests and
-`scrape-check --items 4` on every push.
+The site answers the box directly (Indian IP), so `myproxy` is not necessary there. The `check` workflow runs the tests on
+every push. It runs `scrape-check --items 4` only when the site answers the GitHub runner. On 2026-12-11 the site did not
+answer (timeouts), so the end-to-end check runs on the box.
 
 ## GitHub mode (until the family is on scrape.s1d.me)
 
@@ -94,8 +95,9 @@ python crawl.py --github OUT [KEY ...]
 - Without KEY it reads the months that have no file in OUT, the last 3 months of each list, and the sites list.
 - It writes `OUT/nsq/<YYYY-MM>.jsonl`, `OUT/spurious/<YYYY-MM>.jsonl` and `OUT/manufacturing-sites.jsonl`: one record per
   line, `{"id": ..., ...}`, sorted by id. A list that loaded whole replaces its file. An empty file is a month with no rows.
-- The private repo `insightLegion/cdsco-data` runs this each Monday (its `scrape` workflow checks out this repo) and
-  commits the files. The git history keeps the old versions of each list.
+- GitHub's runners cannot reach the site, so this runs on the box: `tools/refresh_data.sh` reads what is due into the clone
+  `~/work/cdsco-data` of the private repo `insightLegion/cdsco-data`, then commits and pushes. Run it about once a week
+  (the site adds a month about every month). The git history keeps the old versions of each list.
 
 `tools/match_suppliers.py` reads OUT and a CSV export of `ws_trideep.medproc.medcorp_bids`. It gives one row per NSQ maker:
 alerts, months, licences in the sites list, and awards (`Accepted-AOC`) of the medical corporations. It matches on the
@@ -116,7 +118,8 @@ name only, so each row is an indicator (lab rule 7), not a link.
    firms (organisations).
 7. **Private data repo.** The copyright policy of cdsco.gov.in does not allow reproduction without permission. The code
    repo is public; its fixtures are small cuts of the answers (lab practice).
-8. **No proxy.** Both hosts answer from Germany. Add `proxy="IN"` in `family.py` if the pool runners get refused.
+8. **`proxy="IN"` in the pool.** `cdscoonline.gov.in` times out on GitHub's runners and answers the hub's Indian proxies
+   (checked with `myproxy run`: 330 records of 2026-09). The GitHub mode runs on the box for the same reason.
 9. **The setup workflow runs only in `s1d-labs`.** The hub trusts only `s1d-labs/<family>`. In this repo the job is skipped.
 
 ## Not done

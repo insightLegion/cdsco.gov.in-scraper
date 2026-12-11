@@ -1,13 +1,14 @@
 # Source notes: CDSCO (catalogue F19)
 
-Checked on 2026-12-11 from dev-vps-3. Numbers are from the site on that day.
+Checked on 2026-12-11 from dev-vps-3 (Mumbai, Indian IP). Numbers are from the site on that day.
 
 ## Hosts
 
 - `cdsco.gov.in`: the main site (OpenCms). Notices, circulars, alerts as PDFs.
 - `cdscoonline.gov.in/CDSCO`: the SUGAM portal (Java). Public lists and their JSON calls.
-- Both hosts answer HTTP 200 from the box in Germany with no proxy. The `check` workflow shows if they also answer GitHub
-  runners.
+- Both hosts answer HTTP 200 from the box (Indian IP) and through the hub's Indian proxies (`myproxy`).
+- `cdscoonline.gov.in` does not answer GitHub's runners: each call timed out after 90 s in the `check` workflow
+  (2026-12-11). So the pool projects use `proxy="IN"`, and the GitHub mode runs on the box.
 - `robots.txt`: HTTP 404 on both hosts.
 
 ## Drug alerts: NSQ and spurious drugs (collected)
