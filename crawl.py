@@ -13,6 +13,7 @@ An item stores its records only when the whole list loaded (the count the site g
                                            yet, the last REREAD months, the sites list and every document section.
 """
 import base64
+import gzip
 import hashlib
 import html
 import json
@@ -252,6 +253,8 @@ def read_item(hub, s, p):
         form, cat = family.DEVICE_LISTS[p["list"]]
         r = timed_get(hub, s, f"{family.MD_SITE}/viewListOfApprovedDevices", params={"selectFormType": form, "categval": cat},
                       timeout=900)                          # 113 MB for md-manufacture, no gzip
+        if os.environ.get("RAW_DIR") and r is not None and r.status_code == 200:   # GitHub mode: the whole rows, for the bucket
+            Path(os.environ["RAW_DIR"], f"{p['list']}-{time.strftime('%Y-%m-%d')}.json.gz").write_bytes(gzip.compress(r.content))
         time.sleep(max(2.0, hub.settings.get("delay_ms", 0) / 1000))
         try:
             return parse_devices(decode(r.content), p["list"]) if r is not None and r.status_code == 200 else None
