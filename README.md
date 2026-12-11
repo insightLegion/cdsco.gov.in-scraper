@@ -184,9 +184,10 @@ To run it each Monday, add this line with `crontab -e`:
 17 3 * * 1 git -C $HOME/work/cdsco-fetch pull -q --rebase && flock -n /tmp/cdsco-refresh.lock sh $HOME/work/cdsco-fetch/tools/refresh_data.sh >> $HOME/cdsco-files/refresh.log 2>&1
 ```
 
-`tools/match_suppliers.py` reads `data/` and a CSV export of `ws_trideep.medproc.medcorp_bids`. It gives one row per NSQ
-maker: alerts, months, licences in the sites list, and awards (`Accepted-AOC`) of the medical corporations. It matches on
-the name only, so each row is an indicator (lab rule 7), not a link. Its output stays out of this public repo.
+`tools/match_suppliers.py` reads `data/` and a CSV export of `ws_trideep.medproc.medcorp_bids`. It gives one row per firm
+name of the CDSCO lists: NSQ alerts, site licences, device licences, drug approvals, and awards (`Accepted-AOC`) of the
+medical corporations. It matches on the name only, so each row is an indicator (lab rule 7), not a link. Its output stays
+out of this public repo. On 2026-12-11: 8,643 firm names, 1,101 of them with the name of an award winner.
 
 ## Decisions
 
