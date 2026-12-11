@@ -65,6 +65,14 @@ Checked on 2026-12-11 from dev-vps-3 (Mumbai, Indian IP). Numbers are from the s
   `getApprovalMonths`, `loadDrugApprovals`, `loadRecentApprovals`; and `/CDSCO/cdscoAppDrugs` with `cdscoAppDrugsList`.
 - Banned drugs (`/opencms/opencms/en/BannedDrugs`), the list of LVP manufacturers (Central Licences Approving Authority
   page, 2018), and the Online System for Medical Devices (cdscomdonline.gov.in).
+- ONDLS, the licensing system of the State drug regulators (https://statedrugs.gov.in/SFDA/Homepage, linked from
+  cdsco.gov.in). It has no public list of manufacturing licences:
+  - "Search Pharmacy" (`getDataFromStateDistrict?stateId=&districtId=`, `getDataFromPincode`) gives retail pharmacies and
+    blood centres (name, address and contact), not manufacturers. Out of scope for F19.
+  - `getStateWiseLicenceCountForStats` (POST `status`) gives licence counts per state for the page's statistics.
+  - "Verify License" (`verifyLicense?licenseNo=`, `productDetailsForLicense?licId=`) looks up one licence by its exact
+    ONDLS number. The page has a captcha and an OTP step. It is a lookup, not a list, and the technical staff details
+    (`techPersonDtlForThirdPartyLic`) are about private persons (lab rule 3). Not used.
 
 ## Gates
 

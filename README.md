@@ -130,6 +130,7 @@ name only, so each row is an indicator (lab rule 7), not a link.
 - The Alerts page PDFs (300 notices, 2010 to 2026), the new drug approvals (drugs@CDSCO) and the banned drugs list are not
   collected (docs/SOURCE.md).
 - The full manufacturing licence registers are with the State Licensing Authorities. This family has only the 911 rows
-  that firms added on SUGAM.
+  that firms added on SUGAM. ONDLS (statedrugs.gov.in) has no public list of them: only a one-licence lookup with a
+  captcha and an OTP (docs/SOURCE.md).
 - `manufacturer_name` is read from free text. Some names keep a part of the address.
 - `match_suppliers.py` is a name match. Before a report, check each firm on GSTIN, CIN or the licence number.
