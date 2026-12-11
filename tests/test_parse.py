@@ -150,3 +150,15 @@ def test_jsonl_lines():
     line = crawl.jsonl({"b": "a b c\x85d", "a": "®"})
     assert line.count("\n") == 1 and len(line.splitlines()) == 1 and line.startswith('{"a": "®"')
     assert json.loads(line) == {"b": "a b c\x85d", "a": "®"}
+
+
+def test_approved_drugs_and_brands():
+    a = crawl.parse_approved_drugs((F / "approved-drugs.json").read_text(encoding="utf-8"))
+    assert [r["approved"] for _, r in a] == ["2020-06-04", "2011-06-09", "1994-12-07", "1977-06", "1978"]
+    assert a[0][0].startswith("newdrug-") and a[0][1]["kind"] == "approved_drug" and "drug_name" in a[0][1]
+    assert crawl.iso_loose("23 September 1999") == "1999-09-23" and crawl.iso_loose("10.03,10") is None
+    assert crawl.iso_loose("05.06.98") == "1998-06-05" and crawl.iso_loose("31-12-2001 to 01-01-2002") == "2001-12-31"
+    b = crawl.parse_brands((F / "brands.json").read_text(encoding="utf-8"))
+    assert len(b) == 3 and b[0][1] == {"firm_name": "Adman Formulation Pvt. Ltd.", "license_number": "25/2/2001", "kind": "brand",
+                                       "generic_name": b[0][1]["generic_name"], "brand_name": "Temper-DS Suspension"}
+    assert family.payload("brands@2026-W50") == {"kind": "brands"} and crawl.path_of(Path("d"), "brands") == Path("d/brand-names.jsonl")

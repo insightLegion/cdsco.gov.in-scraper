@@ -138,7 +138,21 @@ PROJECTS.append({
     "proxy": "IN",
     "unit_label": "year", "record_label": "approval",
     "max_workers": 1, "threads": 1, "delay_ms": 2000,
-    "items": [{"key": f"{k}@{WEEK}" if recent(k) else k, "payload": payload(k)} for k in approval_keys()],
+    "items": [{"key": f"{k}@{WEEK}" if recent(k) else k, "payload": payload(k)} for k in approval_keys()]
+             + [{"key": f"approved-drugs@{WEEK}", "payload": {"kind": "approved-drugs", "expected": 9013}}],
+})
+
+PROJECTS.append({
+    "name": f"{FAMILY}-brand-names",
+    "title": "CDSCO brand names of drug manufacturers (rule 84AB): firm, manufacturing licence number, generic name, brand",
+    "task": "crawl",
+    "target": "cdscoonline.gov.in",
+    "env": {"SITE": SITE},
+    "probe": f"{FAMILY}:cdscoonline.gov.in",
+    "proxy": "IN",
+    "unit_label": "list", "record_label": "brand",
+    "max_workers": 1, "threads": 1, "delay_ms": 2000,
+    "items": [{"key": f"brands@{WEEK}", "payload": {"kind": "brands", "expected": 110608}}],     # one call, 18.6 MB
 })
 
 PROJECTS.append({

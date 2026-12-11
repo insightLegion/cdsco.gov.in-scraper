@@ -1,0 +1,41 @@
+{
+ "iTotalDisplayRecords": 5,
+ "iTotalRecords": 5,
+ "aaData": [
+  {
+   "str_drug_name": "1-(3-Methylphenyl) Piperazine",
+   "str_composition": "NA",
+   "str_indication": "NA",
+   "dt_closure_dt": "04-JUN-2020",
+   "str_man_unit_name": "Pharmazz India Private Limited"
+  },
+  {
+   "str_drug_name": "1. PROBIO : Each sachet (1g) contains: Total Probiotic.... Not less than 1.25 Billion CFU (Lactobacillus acidophilus, Lactobacillus rhamnosus, Bifidobacterium longum, Saccharomyces boulardii 2. PROBIO & PREBIO (F)s Each sachet (1g) contains: Probio (CMP 5Þ¡\u0005",
+   "str_composition": "",
+   "str_indication": "For the treatment of rotavirus diarrhoea.",
+   "dt_closure_dt": "09.06.11",
+   "str_man_unit_name": ""
+  },
+  {
+   "str_drug_name": "1,2-dimethyl-3 hydroxypyrid-4-one caps",
+   "str_composition": "Each capsule contains; 1,2-dimethyl-3 hydroxypyrid-4-one-250mg, 500mg.",
+   "str_indication": "",
+   "dt_closure_dt": "07/12/1994",
+   "str_man_unit_name": "Cipla ltd."
+  },
+  {
+   "str_drug_name": "1-(2-tetrahydrofuryl)-5-Fluorouracil",
+   "str_composition": "",
+   "str_indication": "Anticancer drug- indicated in the treatment of cancer of stomach, colon, rectum, breast and lung.",
+   "dt_closure_dt": "1977-June",
+   "str_man_unit_name": "Khandebwal Labs, Bombay/Okasa"
+  },
+  {
+   "str_drug_name": "2-Pyrrolidone acetamide",
+   "str_composition": "Each capsule contains; 2-Pyrrolidone acetamide-400mg, Each mL contains; 2-Pyrrolidone acetamide-200mg",
+   "str_indication": "To be used by physicians and in hospitals only",
+   "dt_closure_dt": "1978",
+   "str_man_unit_name": "Uni-UCB, Bombay"
+  }
+ ]
+}

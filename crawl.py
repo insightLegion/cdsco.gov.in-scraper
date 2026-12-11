@@ -61,6 +61,20 @@ def iso_date(v):
     return f"{m[3]}-{MONTHS.index(m[2].title()) + 1:02d}-{int(m[1]):02d}" if m and m[2].title() in MONTHS else None
 
 
+def iso_loose(v):
+    """Dates of the approved drugs list: '23-Aug-1999', '07/12/1994', '30.06.05', '1977-June', '1985' -> an ISO date, month
+    or year, as precise as the text; None for anything else. Day before month, as in Indian dates."""
+    v = (v or "").strip()
+    if m := re.match(r"(\d{1,2})[- ]([A-Za-z]{3})[a-z]*[- ](\d{4})", v):
+        return f"{m[3]}-{MONTHS.index(m[2].title()) + 1:02d}-{int(m[1]):02d}" if m[2].title() in MONTHS else None
+    if m := re.match(r"(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)", v):
+        y = m[3] if len(m[3]) == 4 else ("19" if int(m[3]) > time.gmtime().tm_year % 100 else "20") + m[3]
+        return f"{y}-{int(m[2]):02d}-{int(m[1]):02d}" if 1 <= int(m[2]) <= 12 and 1 <= int(m[1]) <= 31 else None
+    if m := re.match(r"(\d{4})\s*-?\s*([A-Za-z]{3})", v):
+        return f"{m[1]}-{MONTHS.index(m[2].title()) + 1:02d}" if m[2].title() in MONTHS else m[1]
+    return v if re.fullmatch(r"\d{4}", v) else None
+
+
 def ids(prefix, rows):
     """Record ids from the row content (the lists have no id of their own); the second copy of the same row gets '-2'."""
     seen, out = {}, []
@@ -98,6 +112,26 @@ def parse_approvals(text, year):
         rec.update(kind="approval", year=year, approved=(rec.get("closure_date") or "")[:10] or None)
         out.append((rid, rec))
     return out
+
+
+def parse_approved_drugs(text):
+    """[(record id, record)] of "Approved Drugs by CDSCO" (cdscoonline.gov.in/CDSCO/cdscoAppDrugs, new drugs from the 1970s
+    on): every field without its 'str_'/'dt_' prefix, plus kind and approved (ISO date, month or year of 'closure_dt')."""
+    rows = aa_rows(text)
+    out = []
+    for rid, row in zip(ids("newdrug", rows), rows):
+        rec = {re.sub(r"^(str|dt)_", "", k): v.strip() if isinstance(v, str) else v for k, v in row.items()}
+        rec.update(kind="approved_drug", approved=iso_loose(rec.get("closure_dt")))
+        out.append((rid, rec))
+    return out
+
+
+def parse_brands(text):
+    """[(record id, record)] of the brand names that manufacturers gave under rule 84AB of the Drugs Rules
+    (cdscoonline.gov.in/CDSCO/brandNames): firm_name, license_number, generic_name, brand_name as given, plus kind."""
+    rows = aa_rows(text)
+    return [(rid, {**{k: v.strip() if isinstance(v, str) else v for k, v in row.items()}, "kind": "brand"})
+            for rid, row in zip(ids("brand", rows), rows)]
 
 
 def parse_alerts(text, kind, month):
@@ -240,6 +274,10 @@ def site_record(row):
     return rec
 
 
+LIST_CALLS = {"approved-drugs": ("cdscoAppDrugsList", {}, parse_approved_drugs),          # 9,013 rows, 3.5 MB (2026-12-11)
+              "brands": ("loadRule84abBrandNames", {"searchText": ""}, parse_brands)}   # 110,608 rows, 18.6 MB
+
+
 def get(hub, s, url, params):
     """The body as text, or None when the site did not answer 200. Waits delay_ms (2 s at least) after each call."""
     r = timed_get(hub, s, url, params=params, timeout=90)
@@ -258,6 +296,13 @@ def read_item(hub, s, p):
         time.sleep(max(2.0, hub.settings.get("delay_ms", 0) / 1000))
         try:
             return parse_devices(decode(r.content), p["list"]) if r is not None and r.status_code == 200 else None
+        except ValueError:
+            return None
+    if p["kind"] in LIST_CALLS:                             # one call gives the whole list
+        call, params, parse = LIST_CALLS[p["kind"]]
+        text = get(hub, s, f"{SITE}/{call}", params)
+        try:
+            return None if text is None else parse(text)
         except ValueError:
             return None
     if p["kind"] == "approvals":
@@ -351,6 +396,8 @@ def path_of(out, key):
         return out / "documents" / f"{p['section'].replace('/', '--')}.jsonl"
     if p["kind"] == "approvals":
         return out / "approvals" / f"{p['year']}.jsonl"
+    if p["kind"] in LIST_CALLS:
+        return out / f"{ {'brands': 'brand-names'}.get(p['kind'], p['kind'])}.jsonl"
     if p["kind"] == "devices":
         return out / "devices" / p["list"]                  # a folder: one file per year of issue (GitHub's 50 MB limit)
     return out / "manufacturing-sites.jsonl" if p["kind"] == "sites" else out / p["kind"] / f"{p['month']}.jsonl"
@@ -360,7 +407,7 @@ def todo(out):
     """Alert months and approval years with no file yet or recent (newest first), the sites list, the device lists and the
     document lists."""
     return ([k for k in family.alert_keys() + family.approval_keys() if family.recent(k) or not path_of(out, k).exists()]
-            + ["sites"]
+            + ["sites", "approved-drugs", "brands"]
             + family.device_keys() + family.doc_keys())
 
 
@@ -380,7 +427,7 @@ def github(out, keys):
                 r = json.loads(line)
                 d = r["data"]
                 k = {"site": "sites", "doc": f"docs:{d.get('section')}", "device": f"devices:{d.get('list')}",
-                     "approval": f"approvals:{d.get('year')}"}.get(d["kind"]) \
+                     "approval": f"approvals:{d.get('year')}", "approved_drug": "approved-drugs", "brand": "brands"}.get(d["kind"]) \
                     or f"{d['kind']}:{d['month']}"
                 f = path_of(out, k)
                 if d["kind"] == "device":
