@@ -1,6 +1,8 @@
 """Parsing tests on saved answers of cdscoonline.gov.in (cut to a few rows): fast, no network."""
 from pathlib import Path
 
+import pytest
+
 import crawl
 import family
 
@@ -97,3 +99,34 @@ def test_document_tables():
     d = docs("docs-documents.html")                                             # its second header does not fit the rows
     assert [r["title"] for _, r in d[2:]] == ["Typhoid and Paratyphoid A Conjugate Vaccine (Bivalent).", "Zenagamtide"]
     assert d[0][1]["table"] == "Minutes of Meeting SLC(LT)" and d[2][1]["size_kb"] == 382.0
+
+
+def test_device_list():
+    recs = crawl.parse_devices((F / "devices-md-import.json").read_text(encoding="utf-8"), "md-import")
+    rid, r = recs[0]
+    assert rid.startswith("dev-md-import-") and "rownum" not in r and "str_licence_no" not in r
+    assert r["licence"] == "IMP/MD/2018/000001" and r["issued"] == "2018-03-16" and r["holder"] == "Chitrarath"
+    assert r["kind"] == "device" and r["list"] == "md-import" and r["formno"] == 12
+    assert recs[3][0] == recs[1][0] + "-2"                                      # a row that the site repeats whole
+    assert crawl.parse_devices('{"aaData": [{"str_licence_no": "Licence No: 776-B(H)\\nIssed On: 28-MAR-2017"}]}',
+                               "x")[0][1]["licence"] == "776-B(H)"              # the site's spelling in the manufacture lists
+    with pytest.raises(ValueError):
+        crawl.parse_devices('{"aaData": []}', "md-import")
+
+
+def test_scrub_contacts():
+    r = crawl.scrub(dict(crawl.parse_devices((F / "devices-md-import.json").read_text(encoding="utf-8"), "md-import")[0][1]))
+    assert "example.com" not in r["address"] + r["premises_add"] and "41234567" not in r["address"]
+    assert "Pincode: 110044 email: [email] Contact Number: [phone]" in r["address"]
+    assert "Telephone No.: [phone] FAX: [phone] E-Mail : [email]" in r["premises_add"]
+    assert "3900 North Commerce Drive Atlanta GA 30344" in r["premises_add"]                # zip codes and numbers stay
+    s = crawl.scrub({"premise_address": "WALUJ,Chhatrapati Sambhajinagar,Maharashtra,India,02406658201,0240668208"})
+    assert s["premise_address"] == "WALUJ,Chhatrapati Sambhajinagar,Maharashtra,India,[phone],[phone]"
+    assert crawl.scrub({"address": "India 201305, Tel. No. 9711008401/Sterilization Site- Plot No. 341/2/3"})["address"] \
+        == "India 201305, Tel. No. [phone]/Sterilization Site- Plot No. 341/2/3"
+    assert crawl.scrub({"manufactured_by": "Lifevision Healthcare, Plot No. 138-139-140-141-142, Baddi 174103."}) \
+        == {"manufactured_by": "Lifevision Healthcare, Plot No. 138-139-140-141-142, Baddi 174103."}   # a plot range
+    assert crawl.scrub({"premises_add": "China Telephone No.: 86 512 62956666 FAX: 0049-61225890, 0049-61225891\\rX"}) \
+        == {"premises_add": "China Telephone No.: [phone] FAX: [phone]\\rX"}
+    assert crawl.scrub({"premises_add": "Wervicq Sud, France, Phone number +33 (0)3 20144120, Country"})["premises_add"] \
+        == "Wervicq Sud, France, Phone number [phone], Country"

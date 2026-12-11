@@ -57,6 +57,17 @@ DOC_SECTIONS = [
 FILES_SKIP = {"About-us/Seniority-List", "Notifications/Vacancy", "Training-cell", "Achievements", "PRO", "Legal-cell"}
 
 
+# The "approved devices" lists of the medical device portal (cdscomdonline.gov.in/NewMedDev/ListOfApprovedDevices): the
+# licences that the central (CLA) and state (SLA) authorities issued under the Medical Devices Rules 2017, one row per device
+# or model. Name -> (selectFormType, categval) of the JSON call. Rows on 2026-12-11: 84,583 / 26,465 / 30,080 / 46,340.
+DEVICE_LISTS = {"md-manufacture": (2, 1), "md-import": (1, 1), "ivd-manufacture": (2, 2), "ivd-import": (1, 2)}
+MD_SITE = "https://cdscomdonline.gov.in/NewMedDev"
+
+
+def device_keys():
+    return [f"devices:{n}" for n in DEVICE_LISTS]
+
+
 def doc_keys():
     return [f"docs:{s}" for s in DOC_SECTIONS]
 
@@ -67,6 +78,8 @@ def payload(key):
     kind, _, rest = key.split("@")[0].partition(":")
     if kind == "docs":
         return {"kind": kind, "section": rest}
+    if kind == "devices":
+        return {"kind": kind, "list": rest}
     return {"kind": kind, "month": rest} if rest else {"kind": kind}
 
 
@@ -103,6 +116,20 @@ PROJECTS = [
 ]
 
 PROJECTS.append({
+    "name": f"{FAMILY}-device-licences",
+    "title": "CDSCO medical device licences (manufacture and import, devices and IVD): licence holder, licence number, "
+             "issue date, authority, device, class, model",
+    "task": "crawl",
+    "target": "cdscomdonline.gov.in",
+    "env": {"SITE": MD_SITE},
+    "probe": f"{FAMILY}:cdscomdonline.gov.in",
+    "proxy": "IN",                     # same network as the other CDSCO hosts: India only
+    "unit_label": "list", "record_label": "device",
+    "max_workers": 1, "threads": 1, "delay_ms": 2000,              # 4 big answers (23 to 113 MB): one at a time
+    "items": [{"key": f"{k}@{WEEK}", "payload": payload(k)} for k in device_keys()],
+})
+
+PROJECTS.append({
     "name": f"{FAMILY}-documents",
     "title": "CDSCO documents: alerts, export certificates (WC), approvals, notices and rules listed on cdsco.gov.in",
     "task": "crawl",
@@ -119,4 +146,5 @@ PROJECTS.append({
 
 # a small JSON call of the same viewer: ["2019","2020",...]
 PROBES = [{"name": f"{FAMILY}:cdscoonline.gov.in", "url": f"{SITE}/reportingYears?tab=nsq", "expect": "2019"},
+          {"name": f"{FAMILY}:cdscomdonline.gov.in", "url": f"{MD_SITE}/ListOfApprovedDevices", "expect": "Approved"},
           {"name": f"{FAMILY}:cdsco.gov.in", "url": "https://cdsco.gov.in/opencms/opencms/en/Latest-Alerts/", "expect": "Alert"}]

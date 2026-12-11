@@ -1,0 +1,68 @@
+{
+ "aaData": [
+  {
+   "rownum": 1,
+   "licencetype": "import",
+   "address": "Chitrarath\n5, Darshana Bhawan, HR/62A, Sohan Lal Marg, Pul Pahladpur  South Delhi, Delhi Pincode: 110044 email: sales@example.com Contact Number: 011-41234567",
+   "premises_add": "Legal Manufacturing Site : M / s Facet Technologies,LLC, \n3900 North Commerce Drive Atlanta GA 30344, \rCountry: United States\rTelephone No.: +1 404 555 0123 FAX: +1 404 555 0123 E-Mail : info@example.com\nActual Manufacturing Site : M / s Facet Technologies,LLC, \nToyo Kagaku Co. Ltd, 10008 Terajiri, Hino-Cho Gamo-Gum Shiga-Ken 529-1606 Japan  , \rCountry: Japan\rTelephone No.: +1 404 555 0123 FAX: +1 404 555 0123 E-Mail : info@example.com",
+   "str_licence_no": "Licence no: IMP/MD/2018/000001\nIssued on: 16-MAR-2018",
+   "devicename": "Pressure Bandage",
+   "classname": "Class B",
+   "str_intended_use": "Used after completion of Dialysis for the cessation of bleeding .",
+   "brandname": "Sureseal Pressure Bandage",
+   "modelname": "85200 - (Sureseal XL Pressure Bandage) ",
+   "instname": "CLA - CDSCO",
+   "formno": 12,
+   "formid": 646,
+   "permissionid": "Mjc0Nzk="
+  },
+  {
+   "rownum": 2,
+   "licencetype": "import",
+   "address": "SPARK PERIPHERAL TECHNOLOGIES\nSHOP NO 1 MOOLCHAND MARKET NEAR PEPSI GODOWN VILLAGE MAMURA SECTOR 66 NOIDA GAUTAM BUDH NAGER UTTAR PRADESH Ghaziabad, Uttar Pradesh Pincode: 201301 email:  Contact Number: 99999999999",
+   "premises_add": "Actual Manufacturing Site : M / s ZAO NPP MedEng , \n1 Centralnaya ulitsa 440004 Penza Russian Federation Russia, \rCountry: Russia\rTelephone No.: 99999999999 FAX: 99999999999 E-Mail : ***@sura.ru\nLegal Manufacturing Site : M / s Cardiamed B V, \nMandenmakerstraat 15B  5405 BJ Uden  The Netherlands Netherlands, \rCountry: Netherlands\rTelephone No.: 999999999999 FAX: 999999999999 E-Mail : ***@cardiamed.com",
+   "str_licence_no": "Licence no: IMP/MD/2018/000002\nIssued on: 16-MAR-2018",
+   "devicename": "Aortic valve with intrasupra-annular sewing cuff and tissue annulus",
+   "classname": "Class D",
+   "str_intended_use": "It is intended for replacement of diseased aortic native human\nheart valve.\n\n",
+   "brandname": "CardiaMed",
+   "modelname": "ADM.19 1in   - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 19mm) ,ADM 21 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus ) ,ADM 23 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 19mm) ,ADM 25 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 25mm) ,ADM 27 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 27mm) ,ADM 29 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 29mm) ,ADM 17 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 17mm) ,ADM 19 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 19mm) ,ADM 21 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 21mm) ,ADM 23 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 23mm) ,ADM 19 Rin - (Aortic valve with intrasupra annular Reduced sewing cuff and tissue annulus diameters 19mm) ,ADM 21 Rin - (Aortic valve with intrasupra annular Reduced sewing cuff and tissue annulus diameters 21mm) ,ADM 23 Rin - (Aortic valve with intrasupra annular Reduced sewing cuff and tissue annulus diameters 23mm) ,ADM 17 Rsu - (Aortic valve with supra annular Reduced sewing cuff and tissue annulus diameters 17mm) ,ADM 19 Rsu - (Aortic valve with supra annular Reduced sewing cuff and tissue annulus diameters 19mm) ,ADM 21 Rsu - (Aortic valve with supra annular Reduced sewing cuff and tissue annulus diameters 21mm) ",
+   "instname": "CLA - CDSCO",
+   "formno": 12,
+   "formid": 203,
+   "permissionid": "Mjc0NzU="
+  },
+  {
+   "rownum": 3,
+   "licencetype": "import",
+   "address": "SPARK PERIPHERAL TECHNOLOGIES\nSHOP NO 1 MOOLCHAND MARKET NEAR PEPSI GODOWN VILLAGE MAMURA SECTOR 66 NOIDA GAUTAM BUDH NAGER UTTAR PRADESH Ghaziabad, Uttar Pradesh Pincode: 201301 email:  Contact Number: 99999999999",
+   "premises_add": "Actual Manufacturing Site : M / s ZAO NPP MedEng , \n1 Centralnaya ulitsa 440004 Penza Russian Federation Russia, \rCountry: Russia\rTelephone No.: 99999999999 FAX: 99999999999 E-Mail : ***@sura.ru\nLegal Manufacturing Site : M / s Cardiamed B V, \nMandenmakerstraat 15B  5405 BJ Uden  The Netherlands Netherlands, \rCountry: Netherlands\rTelephone No.: 999999999999 FAX: 999999999999 E-Mail : ***@cardiamed.com",
+   "str_licence_no": "Licence no: IMP/MD/2018/000002\nIssued on: 16-MAR-2018",
+   "devicename": "Mitral valve with intrasupra-annular sewing cuff and tissue annulus",
+   "classname": "Class D",
+   "str_intended_use": "It is intended for replacement of diseased mitral native human\nheart valve\n\n",
+   "brandname": "CardiaMed",
+   "modelname": "MDM 25 1in - (Mitral valve with intrasupra annular sewing cuff and tissue annulus diameters 25mm) ,MDM 27 1in - (Mitral valve with intrasupra annular sewing cuff and tissue annulus diameters 27mm) ,MDM 29 1in - (Mitral valve with intrasupra annular sewing cuff and tissue annulus diameters 29mm) ,MDM 31 1in - (Mitral valve with intrasupra annular sewing cuff and tissue annulus diameters 31mm) ,MDM 33 1in - (Mitral valve with intrasupra annular sewing cuff and tissue annulus diameters 33mm) ,MDM 25 1su - (Mitral valve with supra annular sewing cuff and tissue annulus diameters 25mm) ,MDM 27 1su - (Mitral valve with supra annular sewing cuff and tissue annulus diameters 27mm) ,MDM 29 1su - (Mitral valve with supra annular sewing cuff and tissue annulus diameters 29mm) ,MDM 31 1su - (Mitral valve with supra annular sewing cuff and tissue annulus diameters 31mm) ,MDM 33 1su - (Mitral valve with supra annular sewing cuff and tissue annulus diameters 33mm) ",
+   "instname": "CLA - CDSCO",
+   "formno": 12,
+   "formid": 203,
+   "permissionid": "Mjc0NzU="
+  },
+  {
+   "rownum": 4,
+   "licencetype": "import",
+   "address": "SPARK PERIPHERAL TECHNOLOGIES\nSHOP NO 1 MOOLCHAND MARKET NEAR PEPSI GODOWN VILLAGE MAMURA SECTOR 66 NOIDA GAUTAM BUDH NAGER UTTAR PRADESH Ghaziabad, Uttar Pradesh Pincode: 201301 email:  Contact Number: 99999999999",
+   "premises_add": "Actual Manufacturing Site : M / s ZAO NPP MedEng , \n1 Centralnaya ulitsa 440004 Penza Russian Federation Russia, \rCountry: Russia\rTelephone No.: 99999999999 FAX: 99999999999 E-Mail : ***@sura.ru\nLegal Manufacturing Site : M / s Cardiamed B V, \nMandenmakerstraat 15B  5405 BJ Uden  The Netherlands Netherlands, \rCountry: Netherlands\rTelephone No.: 999999999999 FAX: 999999999999 E-Mail : ***@cardiamed.com",
+   "str_licence_no": "Licence no: IMP/MD/2018/000002\nIssued on: 16-MAR-2018",
+   "devicename": "Aortic valve with intrasupra-annular sewing cuff and tissue annulus",
+   "classname": "Class D",
+   "str_intended_use": "It is intended for replacement of diseased aortic native human\nheart valve.\n\n",
+   "brandname": "CardiaMed",
+   "modelname": "ADM.19 1in   - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 19mm) ,ADM 21 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus ) ,ADM 23 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 19mm) ,ADM 25 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 25mm) ,ADM 27 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 27mm) ,ADM 29 1in - (Aortic valve with intrasupra annular sewing cuff and tissue annulus diameters 29mm) ,ADM 17 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 17mm) ,ADM 19 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 19mm) ,ADM 21 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 21mm) ,ADM 23 1su - (Aortic valve with supra annular sewing cuff and tissue annulus diameters 23mm) ,ADM 19 Rin - (Aortic valve with intrasupra annular Reduced sewing cuff and tissue annulus diameters 19mm) ,ADM 21 Rin - (Aortic valve with intrasupra annular Reduced sewing cuff and tissue annulus diameters 21mm) ,ADM 23 Rin - (Aortic valve with intrasupra annular Reduced sewing cuff and tissue annulus diameters 23mm) ,ADM 17 Rsu - (Aortic valve with supra annular Reduced sewing cuff and tissue annulus diameters 17mm) ,ADM 19 Rsu - (Aortic valve with supra annular Reduced sewing cuff and tissue annulus diameters 19mm) ,ADM 21 Rsu - (Aortic valve with supra annular Reduced sewing cuff and tissue annulus diameters 21mm) ",
+   "instname": "CLA - CDSCO",
+   "formno": 12,
+   "formid": 203,
+   "permissionid": "Mjc0NzU="
+  }
+ ]
+}

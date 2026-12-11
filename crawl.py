@@ -166,6 +166,50 @@ def parse_docs(page, section):
     return out
 
 
+def parse_devices(text, name):
+    """[(record id, record)] of one "approved devices" list of the medical device portal: one row per device or model of a
+    licence application. Every field without its 'str_' prefix and without 'rownum' (the row's place), plus: list, holder
+    (the first line of 'address'), licence (the number) and issued (ISO date), read from 'licence_no'."""
+    rows = json.loads(text)["aaData"]
+    if not rows:
+        raise ValueError("no rows")
+    raw = [{k: v for k, v in r.items() if k != "rownum"} for r in rows]
+    out = []
+    for rid, r in zip(ids(f"dev-{name}", raw), raw):
+        rec = {re.sub(r"^str_", "", k): v.strip() if isinstance(v, str) else v for k, v in r.items()}
+        lic = rec.get("licence_no") or ""
+        num = re.search(r"Licen[cs]e\s*No\s*:?\s*(.*?)\s*(?:\n|Iss|$)", lic, re.I)
+        day = re.search(r"Iss\w*\s*On\s*:?\s*(\d{1,2}-[A-Za-z]{3}-\d{4})", lic, re.I)
+        rec.update(kind="device", list=name, holder=(rec.get("address") or "").split("\n")[0].strip() or None,
+                   licence=num[1].strip() if num else None, issued=iso_date(day[1]) if day else None)
+        out.append((rid, rec))
+    return out
+
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+TEL = re.compile(r"(?i)\b((?:contact number|phone number|telephone|tel|phone|ph|mobile|mob|fax)\b\.?\s*(?:no\b\.?)?\s*[:.-]?\s*)"
+                 r"([+(]?\d[\d\s()./,+-]*\d)")
+PHONE = re.compile(r"(?<!\w)\+?\d[\d\s()-]{8,}\d(?!\w)")
+SCRUB = ("address", "premises_add", "premise_address", "manufactured_by")
+
+
+def _digits(s):
+    return sum(c.isdigit() for c in s)
+
+
+def scrub(rec):
+    """For the public repo (lab rule 3: personal data stays out of what we publish): in the address fields, e-mail
+    addresses become [email]; a number after a phone label (6 digits or more) and a bare number of 10 digits or more in
+    at most 3 groups become [phone]. Plot ranges such as 138-139-140-141-142 stay. The bucket keeps the rows whole."""
+    for k in SCRUB:
+        if isinstance(rec.get(k), str):
+            v = EMAIL.sub("[email]", rec[k])
+            v = TEL.sub(lambda m: m[1] + "[phone]" if _digits(m[2]) >= 6 else m[0], v)
+            rec[k] = PHONE.sub(lambda m: "[phone]" if _digits(m[0]) >= 10 and len(re.split(r"[\s()-]+", m[0].strip("+()")))
+                               <= 3 else m[0], v)
+    return rec
+
+
 def site_record(row):
     """A row of the sites list without its running number, plus ISO dates, state and district (the two address parts
     before 'India')."""
@@ -186,6 +230,15 @@ def get(hub, s, url, params):
 
 def read_item(hub, s, p):
     """[(record id, record)] of one queue item, or None when a page did not load or the list is not whole."""
+    if p["kind"] == "devices":
+        form, cat = family.DEVICE_LISTS[p["list"]]
+        r = timed_get(hub, s, f"{family.MD_SITE}/viewListOfApprovedDevices", params={"selectFormType": form, "categval": cat},
+                      timeout=900)                          # 113 MB for md-manufacture, no gzip
+        time.sleep(max(2.0, hub.settings.get("delay_ms", 0) / 1000))
+        try:
+            return parse_devices(decode(r.content), p["list"]) if r is not None and r.status_code == 200 else None
+        except ValueError:
+            return None
     if p["kind"] == "docs":
         page = get(hub, s, f"{DOC_SITE}/opencms/opencms/en/{p['section']}/", {})
         return None if page is None else parse_docs(page, p["section"])
@@ -262,12 +315,16 @@ def path_of(out, key):
     p = family.payload(key)
     if p["kind"] == "docs":
         return out / "documents" / f"{p['section'].replace('/', '--')}.jsonl"
+    if p["kind"] == "devices":
+        return out / "devices" / p["list"]                  # a folder: one file per year of issue (GitHub's 50 MB limit)
     return out / "manufacturing-sites.jsonl" if p["kind"] == "sites" else out / p["kind"] / f"{p['month']}.jsonl"
 
 
 def todo(out):
-    """Alert months with no file yet, the last REREAD months of each list, and the sites list; newest month first."""
-    return [k for k in family.alert_keys() if family.recent(k) or not path_of(out, k).exists()] + ["sites"] + family.doc_keys()
+    """Alert months with no file yet, the last REREAD months of each list (newest first), the sites list, the device lists
+    and the document lists."""
+    return ([k for k in family.alert_keys() if family.recent(k) or not path_of(out, k).exists()] + ["sites"]
+            + family.device_keys() + family.doc_keys())
 
 
 def github(out, keys):
@@ -285,15 +342,23 @@ def github(out, keys):
             for line in tmp:
                 r = json.loads(line)
                 d = r["data"]
-                k = {"site": "sites", "doc": f"docs:{d.get('section')}"}.get(d["kind"]) or f"{d['kind']}:{d['month']}"
-                by_file.setdefault(path_of(out, k), []).append({"id": r["record_id"], **r["data"]})
+                k = {"site": "sites", "doc": f"docs:{d.get('section')}", "device": f"devices:{d.get('list')}"}.get(d["kind"]) \
+                    or f"{d['kind']}:{d['month']}"
+                f = path_of(out, k)
+                if d["kind"] == "device":
+                    f = f / f"{(d.get('issued') or '0000')[:4]}.jsonl"
+                by_file.setdefault(f, []).append(scrub({"id": r["record_id"], **d}))
             for k in hub.done:
                 f = path_of(out, k)
-                f.parent.mkdir(parents=True, exist_ok=True)
-                rows = sorted(by_file.get(f, []), key=lambda r: r["id"])
-                f.with_suffix(".tmp").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows),
-                                                 encoding="utf-8")
-                f.with_suffix(".tmp").replace(f)            # a cut run leaves no half file
+                files = [f]
+                if family.payload(k)["kind"] == "devices":  # a year file that the list has no more rows for becomes empty
+                    files = set(f.glob("*.jsonl")) | {x for x in by_file if x.parent == f}
+                for f in files:
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    rows = sorted(by_file.get(f, []), key=lambda r: r["id"])
+                    f.with_suffix(".tmp").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
+                                                             for r in rows), encoding="utf-8")
+                    f.with_suffix(".tmp").replace(f)        # a cut run leaves no half file
             print(f"items done {len(hub.done)}, failed {len(hub.failed)}; records {hub.records}; counters {hub.counts}",
                   file=sys.stderr)
     return 1 if code or hub.failed else 0
