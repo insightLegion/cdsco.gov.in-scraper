@@ -70,7 +70,7 @@ def test_keys_and_payloads():
     assert family.payload("nsq:2026-10@2026-W50") == {"kind": "nsq", "month": "2026-10"}
     assert family.payload("sites") == {"kind": "sites"}
     keys = family.alert_keys()
-    assert keys[0].startswith("nsq:") and "spurious:2025-06" in keys and "nsq:2026-04" in keys
+    assert keys[0].startswith("nsq:") and "spurious:2025-06" in keys and "nsq:2019-01" in keys
     items = family.PROJECTS[0]["items"]
     assert len({i["key"] for i in items}) == len(items)
     assert sum("@" in i["key"] for i in items) == 2 * family.REREAD

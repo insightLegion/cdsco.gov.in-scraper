@@ -14,10 +14,9 @@ from pathlib import Path
 
 FAMILY = json.loads((Path(__file__).parent / "scrape.json").read_text())["family"]
 SITE = "https://cdscoonline.gov.in/CDSCO"
-# NSQ 2019-01 to 2026-06 is in ws_trideep.medproc.cdsco_nsq (MedCheck data set, CC0). Its counts equal the site's up to
-# 2026-03 (checked 2026-12-11: 2020-01, 2023-01, 2025-01, 2026-01, 2026-03); from 2026-04 the site has changed (2026-06: 193
-# on the site, 159 in MedCheck), so we read from 2026-04. Set "2019-01" to read every month from the source.
-FIRST = {"nsq": "2026-04", "spurious": "2025-06"}           # spurious: the site's first month
+# Every month from the source (trideep, 2026-12-11: "add the data"). The MedCheck copy in ws_trideep.medproc.cdsco_nsq has
+# the same counts up to 2026-03 but not after (2026-06: 193 rows on the site, 159 in the copy).
+FIRST = {"nsq": "2019-01", "spurious": "2025-06"}           # the site's first months
 REREAD = 3
 
 _today = date.today()

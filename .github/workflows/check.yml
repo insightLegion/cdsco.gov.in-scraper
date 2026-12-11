@@ -5,7 +5,9 @@ name: check
 # rerun). Nothing reaches the real hub. Run it by hand too: Actions -> check -> Run workflow.
 on:
   push:
+    paths-ignore: ["data/**"]       # a push of records only needs no check
   pull_request:
+    paths-ignore: ["data/**"]
   workflow_dispatch:
 
 permissions:
