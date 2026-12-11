@@ -5,7 +5,10 @@ records:
 
 - the monthly drug alerts: "Not of Standard Quality" (NSQ) and spurious drug samples, one record per sample;
 - the approved drug manufacturing sites that firms added on SUGAM, one record per licence row;
-- the drug approvals of drugs@CDSCO, one record per approved drug of an application;
+- the drug approvals of drugs@CDSCO, one record per approved drug of an application, and the list "Approved Drugs by
+  CDSCO" (new drugs from the 1970s on);
+- the brand names that drug manufacturers gave under rule 84AB of the Drugs Rules, with their manufacturing licence
+  numbers;
 - the medical device licences (manufacture and import, devices and in-vitro diagnostics), one record per device or model;
 - the document lists of 45 pages of cdsco.gov.in (alerts, approvals, notices, rules), the files of these documents, and
   their text.
@@ -47,6 +50,8 @@ Counts from the files on 2026-12-11.
 | `spurious/<YYYY-MM>.jsonl` | spurious samples, 2025-06 to 2026-12 | 50 |
 | `manufacturing-sites.jsonl` | approved manufacturing sites | 911 |
 | `approvals/<YYYY>.jsonl` | drug approvals, 2018 to 2026 | 5,302 |
+| `approved-drugs.jsonl` | Approved Drugs by CDSCO (dates from 1961) | 9,013 |
+| `brand-names.jsonl` | brand names of manufacturers (rule 84AB): firm, licence number, generic name, brand | 110,608 |
 | `devices/md-manufacture/<YYYY>.jsonl` | medical device manufacturing licences | 84,583 |
 | `devices/md-import/<YYYY>.jsonl` | medical device import licences | 26,465 |
 | `devices/ivd-manufacture/<YYYY>.jsonl` | in-vitro diagnostic manufacturing licences | 30,080 |
@@ -57,20 +62,21 @@ Counts from the files on 2026-12-11.
 
 ## Projects and tasks
 
-One task, `crawl` (`crawl.py`), serves five projects (`family.py`). All use the hub's Indian proxies (`proxy="IN"`).
+One task, `crawl` (`crawl.py`), serves six projects (`family.py`). All use the hub's Indian proxies (`proxy="IN"`).
 
 | Project | Host | Queue item | Records |
 |---|---|---|---|
 | `cdsco-drug-alerts` | cdscoonline.gov.in | one month of one list: `nsq:2026-10`, `spurious:2026-09` | one per sample (`alert`) |
 | `cdsco-manufacturing-sites` | cdscoonline.gov.in | the whole list, 10 pages: `sites` | one per row (`licence`) |
-| `cdsco-drug-approvals` | cdscoonline.gov.in | one year: `approvals:2026` | one per row (`approval`) |
+| `cdsco-drug-approvals` | cdscoonline.gov.in | one year: `approvals:2026`; the whole list: `approved-drugs` | one per row (`approval`) |
+| `cdsco-brand-names` | cdscoonline.gov.in | the whole list, one call: `brands` | one per row (`brand`) |
 | `cdsco-device-licences` | cdscomdonline.gov.in | one list: `devices:md-manufacture` | one per row (`device`) |
 | `cdsco-documents` | cdsco.gov.in | one page: `docs:Notifications/Alerts` | one per document (`document`) |
 
 - An item stores records only when the list loads whole. For the JSON lists the row count must equal the count that the
   site gives.
 - The ISO week is in the key of the items that change: the last 3 months of each alert list, the last 2 approval years,
-  the sites list, the device lists and the document lists (`nsq:2026-10@2026-W50`). The weekly `setup` workflow (Monday)
+  the sites list, the approved drugs, the brand names, the device lists and the document lists (`nsq:2026-10@2026-W50`). The weekly `setup` workflow (Monday)
   thus queues them again. Older months and years keep one key and are read once.
 - Speed: `max_workers` 2 for the alerts, 1 for the other projects; `threads` 1, `delay_ms` 2000 (lab rule 4). The task
   waits 2 s or more after each call.
@@ -80,7 +86,8 @@ One task, `crawl` (`crawl.py`), serves five projects (`family.py`). All use the 
 ## Record fields
 
 Record ids come from the row content, because the lists have no ids of their own: `nsq-2026-10-<12 hex>`,
-`spurious-2025-08-<12 hex>`, `site-<12 hex>`, `appr-2025-<12 hex>`, `dev-md-import-<12 hex>`. A second copy of the same
+`spurious-2025-08-<12 hex>`, `site-<12 hex>`, `appr-2025-<12 hex>`, `newdrug-<12 hex>`, `brand-<12 hex>`,
+`dev-md-import-<12 hex>`. A second copy of the same
 row gets `-2`. A row that the site changes gets a new id. Documents use the site's own id: `doc-<num_id>`.
 
 Alerts (`kind` `nsq` or `spurious`):
@@ -105,6 +112,14 @@ Drug approvals (`kind` `approval`):
   sites, with `<br>` between them), `dosage`, `indication`, `applied_for` (Bulk Drug, Finished Formulation),
   `closure_dt`, `closure_date`;
 - added: `year` (the year of the call), `approved` (`YYYY-MM-DD` of `closure_date`).
+
+Approved drugs (`kind` `approved_drug`):
+
+- `drug_name`, `composition`, `indication`, `closure_dt` (the date as the site gives it, in 9 forms), `man_unit_name`;
+- added: `approved` (ISO date, month or year of `closure_dt`; null for 3 rows).
+
+Brand names (`kind` `brand`): `firm_name`, `license_number` (the State manufacturing licence), `generic_name`,
+`brand_name`, as the site gives them. Some `firm_name` values are addresses.
 
 Device licences (`kind` `device`):
 
@@ -141,7 +156,8 @@ source ~/.venvs/cdsco/bin/activate
 python -m pytest tests -q                                      # parsers, on saved answers in tests/fixtures
 scrape-check --items 4                                         # 4 alert months against a local stand-in hub
 scrape-check --items 1 --project cdsco-manufacturing-sites     # the sites list
-scrape-check --items 3 --project cdsco-drug-approvals          # 3 years of approvals
+scrape-check --items 10 --project cdsco-drug-approvals         # 9 years of approvals, and the approved drugs
+scrape-check --items 1 --project cdsco-brand-names             # the brand names (one call, 18.6 MB)
 scrape-check --items 1 --project cdsco-device-licences         # the biggest device list (113 MB)
 scrape-check --items 2 --project cdsco-documents               # 2 document pages
 python crawl.py --local nsq:2026-10                            # one item, records to stdout
@@ -149,7 +165,7 @@ python crawl.py --local nsq:2026-10                            # one item, recor
 
 The CDSCO hosts answer the box directly (Indian IP), so `myproxy` is not necessary there. The `check` workflow runs the
 tests on every push. It runs `scrape-check --items 4` only when the site answers the GitHub runner. On 2026-12-11 no CDSCO
-host answered GitHub's runners (timeouts), so the end-to-end check runs on the box. Results on 2026-12-11: OK for all five
+host answered GitHub's runners (timeouts), so the end-to-end check runs on the box. Results on 2026-12-11: OK for all six
 projects, with the same record ids on the rerun.
 
 ## GitHub mode (until the family is on scrape.s1d.me)
@@ -158,8 +174,8 @@ projects, with the same record ids on the rerun.
 python crawl.py --github data [KEY ...]
 ```
 
-- Without KEY it reads the alert months and approval years that have no file or are recent, the sites list, the 4 device
-  lists and the 45 document lists.
+- Without KEY it reads the alert months and approval years that have no file or are recent, the sites list, the approved
+  drugs, the brand names, the 4 device lists and the 45 document lists.
 - A list that loaded whole replaces its file: one record per line, `{"id": ..., ...}`, sorted by id. An empty file is a
   month with no rows. The git history keeps the old versions.
 - The device lists have one file per year of issue, so that each file stays under GitHub's 50 MB warning (the biggest is
@@ -185,16 +201,17 @@ To run it each Monday, add this line with `crontab -e`:
 ```
 
 `tools/match_suppliers.py` reads `data/` and a CSV export of `ws_trideep.medproc.medcorp_bids`. It gives one row per firm
-name of the CDSCO lists: NSQ alerts, site licences, device licences, drug approvals, and awards (`Accepted-AOC`) of the
-medical corporations. It matches on the name only, so each row is an indicator (lab rule 7), not a link. Its output stays
-out of this public repo. On 2026-12-11: 8,643 firm names, 1,101 of them with the name of an award winner.
+name of the CDSCO lists: NSQ alerts, site licences, device licences, drug approvals, brand licence numbers, and awards
+(`Accepted-AOC`) of the medical corporations. It matches on the name only, so each row is an indicator (lab rule 7), not
+a link. Its output stays out of this public repo. On 2026-12-11: 9,134 firm names, 1,136 of them with the name of an award
+winner.
 
 ## Decisions
 
 1. **The records are in this public repo.** CDSCO's lists are public records, and Sarthak gave permission (2026-12-11).
    `data/README.md` asks users to cite CDSCO.
 2. **No contact details in the public copy** (lab rule 3, see "Contact details"). The bucket keeps the whole device rows.
-3. **JSON calls first.** The NSQ viewer, the approvals list and the device lists give JSON. PDF tables are parsed only where
+3. **JSON calls first.** The NSQ viewer, the approvals lists, the brand names and the device lists give JSON. PDF tables are parsed only where
    no JSON exists: the NSQ lists before 2019.
 4. **NSQ from 2019-01, from the source.** The MedCheck copy is a snapshot, and the site changes past months ("Already in
    the lab").
@@ -203,7 +220,7 @@ out of this public repo. On 2026-12-11: 8,643 firm names, 1,101 of them with the
 6. **Ids from the row content** where the list has no ids. The content hash is the same on each run (scrape-check: same ids
    on the rerun). Documents keep the site's `num_id`.
 7. **One call per item where the site allows it.** One device list is one call (23 to 113 MB, 3 to 10 s). One approval year
-   is one call. The sites list is one item of 10 pages, so the total check finds a list that changed during the read.
+   is one call. The brand names (18.6 MB) and the approved drugs (3.5 MB) are one call each. The sites list is one item of 10 pages, so the total check finds a list that changed during the read.
 8. **Device files split by year of issue.** A whole list in one file is up to 128 MB, and GitHub refuses files over
    100 MB.
 9. **Files on GitHub Releases, not in git.** The first 253 files are 109 MB. Releases keep them out of the
@@ -224,8 +241,8 @@ out of this public repo. On 2026-12-11: 8,643 firm names, 1,101 of them with the
 - The NSQ lists before 2019 (monthly PDF tables, 2013 to 2018) are not parsed into records yet.
 - The lists of notified bodies (19) and medical device testing laboratories (117) of cdscomdonline.gov.in are not
   collected. Their calls are POST with a CSRF token from the page.
-- The full manufacturing licence registers are with the State Licensing Authorities. This family has only the 911 rows
-  that firms added on SUGAM. ONDLS (statedrugs.gov.in) has no public list of them: only a one-licence lookup with a
+- The full manufacturing licence registers are with the State Licensing Authorities. This family has the 911 rows that
+  firms added on SUGAM, and the 1,764 licence numbers of the brand names list. ONDLS (statedrugs.gov.in) has no public list of them: only a one-licence lookup with a
   captcha and an OTP (docs/SOURCE.md).
 - `manufacturer_name` (alerts) and `holder` (devices) are read from free text. Some names keep a part of the address.
 - `match_suppliers.py` is a name match. Before a report, check each firm on GSTIN, CIN or the licence number.

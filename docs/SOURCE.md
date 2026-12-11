@@ -76,6 +76,17 @@ Checked on 2026-12-11 from dev-vps-3 (Mumbai, Indian IP). Numbers are from the s
   `str_indication`, `dt_closure_dt`, `dt_closure_date`, `str_applied_for`. One application can have several rows.
 - The answer is ISO-8859-1 like the NSQ calls.
 
+## Approved drugs and brand names (collected)
+
+- "Approved Drugs by CDSCO" (https://cdscoonline.gov.in/CDSCO/cdscoAppDrugs): GET `cdscoAppDrugsList` gives the whole
+  list, `{"iTotalRecords": 9013, "aaData": [...]}`, 3.5 MB, with no parameters. Fields: `str_drug_name`,
+  `str_composition`, `str_indication`, `dt_closure_dt`, `str_man_unit_name`. The dates have 9 forms (`23-Aug-1999`,
+  `07/12/1994`, `09.06.11`, `1977-June`, `1978`, ...), from 1961. 1,235 rows have no firm name.
+- Brand names (https://cdscoonline.gov.in/CDSCO/brandNames, rule 84AB of the Drugs Rules): GET
+  `loadRule84abBrandNames?searchText=` (empty text) gives the whole list, `{"iTotalRecords": 110608, ...}`, 18.6 MB in
+  2.3 s. Fields: `firm_name`, `license_number`, `generic_name`, `brand_name`. 1,157 firm names, 1,764 licence numbers.
+  Some `firm_name` values are addresses (the firm typed its address there).
+
 ## Medical device licences (collected)
 
 - Page: https://cdscomdonline.gov.in/NewMedDev/ListOfApprovedDevices. One GET per list, no login, cookie or token:
@@ -144,6 +155,7 @@ Checked on 2026-12-11 from dev-vps-3 (Mumbai, Indian IP). Numbers are from the s
 ## Load on the site
 
 - Alerts: 1 call a month. The weekly run reads about 6 calls (3 months of each list) and the new months.
-- Sites: 10 calls. Approvals: 1 call a year, 2 each week. Devices: 4 calls (253 MB in all). Documents: 45 calls.
+- Sites: 10 calls. Approvals: 1 call a year, 2 each week. Approved drugs and brand names: 1 call each (22 MB).
+  Devices: 4 calls (253 MB in all). Documents: 45 calls.
 - Files: 2 calls per document (the download page, then the file).
 - 2 s or more between calls, one worker per list. The site answered each JSON call in 0.2 to 0.4 s.

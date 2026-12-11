@@ -8,6 +8,9 @@ cdscoonline.gov.in, cdscomdonline.gov.in and cdsco.gov.in. Cite CDSCO as the sou
 - `spurious/<YYYY-MM>.jsonl`: spurious drug samples of one reporting month (2025-06 on).
 - `manufacturing-sites.jsonl`: the approved manufacturing sites (licences) that firms added on SUGAM.
 - `approvals/<YYYY>.jsonl`: the drug approvals of drugs@CDSCO, by year of approval (2018 on).
+- `approved-drugs.jsonl`: the list "Approved Drugs by CDSCO" (new drugs, dates from 1961).
+- `brand-names.jsonl`: the brand names that drug manufacturers gave under rule 84AB of the Drugs Rules, with the firm and
+  its manufacturing licence number.
 - `devices/<list>/<YYYY>.jsonl`: the medical device licences, by year of issue. Lists: `md-manufacture`, `md-import`,
   `ivd-manufacture`, `ivd-import`.
 - `documents/<section>.jsonl`: the documents that a page of cdsco.gov.in lists (`/` in the page path is `--`).
