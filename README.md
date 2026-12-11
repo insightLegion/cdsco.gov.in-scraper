@@ -205,7 +205,7 @@ commits the text to `data/text/`.
 `tools/refresh_data.sh` does the weekly work on the box: the GitHub mode, then the files of new documents, then the bucket
 copy of the device answers. Run it from its own clone (`~/work/cdsco-fetch`), because it pulls, commits and pushes. After a
 403 or 429 it writes `~/cdsco-files/STOP`, and later runs do nothing until a person checks the site and removes the file.
-To run it each Monday, add this line with `crontab -e`:
+It runs each Monday at 03:17 IST from this line in the box's crontab (installed 2026-12-11):
 
 ```
 17 3 * * 1 git -C $HOME/work/cdsco-fetch pull -q --rebase && flock -n /tmp/cdsco-refresh.lock sh $HOME/work/cdsco-fetch/tools/refresh_data.sh >> $HOME/cdsco-files/refresh.log 2>&1
@@ -249,7 +249,6 @@ winner.
 
 - The family is not on scrape.s1d.me. A hub owner must add it (Runners, Families), and the code must go to
   `s1d-labs/cdsco`. No pilot on the hub was possible. The box runs of 2026-12-11 are the pilot (counts above).
-- The weekly refresh is not scheduled yet. Add the cron line above.
 - The first file fetch is in progress (902 of 6,531 documents after 77 minutes). The text follows on GitHub Actions.
 - The PDF parser does not read every layout. Known gaps: lists in which serial numbers share lines (2024-04: 36 of 55
   rows), one OCR scan (2021-06: no rows), the revised list of April 2018 (no rows), and some 2014 rows with mixed columns
