@@ -196,7 +196,7 @@ python crawl.py --github data [KEY ...]
 `tools/fetch_files.py` fetches the file of each listed document that is not in `data/files.jsonl` yet. It puts the files on
 GitHub Releases of this repo (`files-00`, `files-01`, ...: one release per 1,000 document ids), adds their lines to
 `data/files.jsonl` and pushes. It skips the staff pages (`FILES_SKIP` in `family.py`), waits 2 s after each call and stops
-on a 403 or 429. The first run (2026-12-11) has 6,531 documents to fetch, about 4 a minute.
+on a 403 or 429. The first run (2026-12-11) has 6,531 documents to fetch: 902 were done after 77 minutes.
 
 Each push of `data/files.jsonl` starts the `text` workflow on GitHub Actions. It reads the new files in 4 shards with
 `pdftotext`. A PDF with less than 200 characters a page is a scan: `tesseract` (English, 300 dpi) reads it. The workflow
@@ -250,7 +250,7 @@ winner.
 - The family is not on scrape.s1d.me. A hub owner must add it (Runners, Families), and the code must go to
   `s1d-labs/cdsco`. No pilot on the hub was possible. The box runs of 2026-12-11 are the pilot (counts above).
 - The weekly refresh is not scheduled yet. Add the cron line above.
-- The first file fetch is in progress (about 27 hours for 6,531 documents). The text follows on GitHub Actions.
+- The first file fetch is in progress (902 of 6,531 documents after 77 minutes). The text follows on GitHub Actions.
 - The PDF parser does not read every layout. Known gaps: lists in which serial numbers share lines (2024-04: 36 of 55
   rows), one OCR scan (2021-06: no rows), the revised list of April 2018 (no rows), and some 2014 rows with mixed columns
   (`raw` keeps the whole row). 2013 to 2018: 70 of 71 months (the Alerts page has no list for 2013-10), 1,674 rows; 79 of
