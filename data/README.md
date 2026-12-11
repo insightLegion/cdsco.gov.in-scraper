@@ -5,6 +5,8 @@ cdscoonline.gov.in, cdscomdonline.gov.in and cdsco.gov.in. Cite CDSCO as the sou
 
 - `nsq/<YYYY-MM>.jsonl`: "Not of Standard Quality" drug samples of one reporting month (2019-01 on). An empty file is a
   month with no rows on the site (yet).
+- `nsq-pdf/<YYYY-MM>.jsonl`: the NSQ samples of the monthly PDF lists before 2019 (2013-02 to 2018-12), read from the
+  table text of each list. Check a field against `raw` (the whole row) before you use it.
 - `spurious/<YYYY-MM>.jsonl`: spurious drug samples of one reporting month (2025-06 on).
 - `manufacturing-sites.jsonl`: the approved manufacturing sites (licences) that firms added on SUGAM.
 - `approvals/<YYYY>.jsonl`: the drug approvals of drugs@CDSCO, by year of approval (2018 on).

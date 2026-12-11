@@ -3,7 +3,8 @@
 Scraper family for the Central Drugs Standard Control Organisation (CDSCO), catalogue id F19. It collects these public
 records:
 
-- the monthly drug alerts: "Not of Standard Quality" (NSQ) and spurious drug samples, one record per sample;
+- the monthly drug alerts: "Not of Standard Quality" (NSQ) and spurious drug samples, one record per sample (2019 on
+  from JSON, 2013 to 2018 from the tables of the monthly PDF lists);
 - the approved drug manufacturing sites that firms added on SUGAM, one record per licence row;
 - the drug approvals of drugs@CDSCO, one record per approved drug of an application, and the list "Approved Drugs by
   CDSCO" (new drugs from the 1970s on);
@@ -47,6 +48,7 @@ Counts from the files on 2026-12-11.
 | Folder or file | What | Records |
 |---|---|---|
 | `nsq/<YYYY-MM>.jsonl` | NSQ samples, 2019-01 to 2026-12 (96 months, 2 empty) | 7,279 |
+| `nsq-pdf/<YYYY-MM>.jsonl` | NSQ samples of the monthly PDF lists, 2013-02 to 2018-12 (70 months) | 1,674 |
 | `spurious/<YYYY-MM>.jsonl` | spurious samples, 2025-06 to 2026-12 | 50 |
 | `manufacturing-sites.jsonl` | approved manufacturing sites | 911 |
 | `approvals/<YYYY>.jsonl` | drug approvals, 2018 to 2026 | 5,302 |
@@ -120,6 +122,15 @@ Approved drugs (`kind` `approved_drug`):
 
 Brand names (`kind` `brand`): `firm_name`, `license_number` (the State manufacturing licence), `generic_name`,
 `brand_name`, as the site gives them. Some `firm_name` values are addresses.
+
+NSQ rows from the PDF lists (`kind` `nsq_pdf`, `alert_pdfs.py`):
+
+- `product_name`, `batch_no`, `manufacturing_date`, `expiry_date`, `manufactured_by`, `nsq_result`, `reported_by`: the
+  table cells, as the list gives them (only spaces made single); a field that the parser cannot read with confidence is
+  null;
+- `raw` (the whole row, cells joined with ` | `), `serial` and `section` (as in the list), `num_id`, `list_title`,
+  `month` (the month that the list is for), `ocr`, `list_complete` (the serial numbers of the list are 1 to N);
+- ids: `nsqpdf-<num_id>-<place in the list>`.
 
 Device licences (`kind` `device`):
 
@@ -211,8 +222,10 @@ winner.
 1. **The records are in this public repo.** CDSCO's lists are public records, and Sarthak gave permission (2026-12-11).
    `data/README.md` asks users to cite CDSCO.
 2. **No contact details in the public copy** (lab rule 3, see "Contact details"). The bucket keeps the whole device rows.
-3. **JSON calls first.** The NSQ viewer, the approvals lists, the brand names and the device lists give JSON. PDF tables are parsed only where
-   no JSON exists: the NSQ lists before 2019.
+3. **JSON calls first.** The NSQ viewer, the approvals lists, the brand names and the device lists give JSON. PDF tables
+   are parsed only where no JSON exists: the NSQ lists before 2019. The parser reads the columns from the text positions
+   (`pdftotext -layout`). Its check on the lists of 2019-01 to 2025-06, which also have JSON: 97.9% of the PDF batch numbers
+   (3,959 of 4,045 rows) are in the JSON of the same month.
 4. **NSQ from 2019-01, from the source.** The MedCheck copy is a snapshot, and the site changes past months ("Already in
    the lab").
 5. **Read again what changes.** The last 3 months of each alert list and the last 2 approval years, each week. States
@@ -238,7 +251,10 @@ winner.
   `s1d-labs/cdsco`. No pilot on the hub was possible. The box runs of 2026-12-11 are the pilot (counts above).
 - The weekly refresh is not scheduled yet. Add the cron line above.
 - The first file fetch is in progress (about 27 hours for 6,531 documents). The text follows on GitHub Actions.
-- The NSQ lists before 2019 (monthly PDF tables, 2013 to 2018) are not parsed into records yet.
+- The PDF parser does not read every layout. Known gaps: lists in which serial numbers share lines (2024-04: 36 of 55
+  rows), one OCR scan (2021-06: no rows), the revised list of April 2018 (no rows), and some 2014 rows with mixed columns
+  (`raw` keeps the whole row). 2013 to 2018: 70 of 71 months (the Alerts page has no list for 2013-10), 1,674 rows; 79 of
+  80 lists (with revised and spurious lists) have serial numbers 1 to N.
 - The lists of notified bodies (19) and medical device testing laboratories (117) of cdscomdonline.gov.in are not
   collected. Their calls are POST with a CSRF token from the page.
 - The full manufacturing licence registers are with the State Licensing Authorities. This family has the 911 rows that
