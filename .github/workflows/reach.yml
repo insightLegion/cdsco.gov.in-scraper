@@ -1,0 +1,25 @@
+name: reach
+
+# Which CDSCO hosts answer a GitHub runner? One GET per URL, 25 s at most. Run by hand: Actions -> reach -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          curl -s -m 10 https://ipinfo.io/json | grep -E '"(country|org)"' || true
+          for u in \
+            "https://cdsco.gov.in/opencms/opencms/en/Home/" \
+            "https://cdsco.gov.in/opencms/opencms/system/modules/CDSCO.WEB/elements/download_file_division.jsp?num_id=MTMyNDU=" \
+            "https://cdscoonline.gov.in/CDSCO/reportingYears?tab=nsq" \
+            "https://cdscomdonline.gov.in/NewMedDev/Homepage" \
+            "https://statedrugs.gov.in/SFDA/Homepage" \
+            "https://web.archive.org/web/2024/https://cdsco.gov.in/opencms/opencms/en/Home/"; do
+            echo "$(curl -s -o /dev/null -m 25 -w '%{http_code} %{time_total}s %{size_download}B' "$u") $u"
+          done
