@@ -39,6 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/text ] || exit 0              # this shard had no file to read
           git add data/text
           git diff --cached --quiet && exit 0
           git commit -qm "text: shard ${{ matrix.shard }} ($(date -u +%F))"
