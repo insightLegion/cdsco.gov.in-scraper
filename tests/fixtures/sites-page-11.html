@@ -1,0 +1,104 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<script language="javascript" type="text/javascript">
+
+
+function goback()
+{
+	
+document.f1.action="Approved_Manuf_Site.jsp";
+document.f1.submit();
+}
+</script>
+<body>
+<form name="f1">
+<center>
+<table width="100%" border="0">
+	<tr  bgcolor="#3395C2"><td align="left" colspan="9"><font color="#FFFFFF" size="3">Search &nbsp;&nbsp;
+    	<input type="text" name="srch_pattrn" value="">
+    	<input type="button" name="subb" value="Go" onclick="goback1()">
+    	<input type="button" name="subb1" value="All Records" onclick="goback2()"></font></td>
+	</tr>
+
+
+<tr bgcolor="#3395C2">
+<td width="5%"><font color="#FFFFFF">Sr.No</font></td>
+<td width="7%"><font color="#FFFFFF" >License No</font></td>
+<td width="12%"><font color="#FFFFFF" >Premise Name</font></td>
+<td width="7%"><font color="#FFFFFF" >Loan Premises Name</font></td>
+<td width="35%"><font color="#FFFFFF">Premise Address</font></td>
+<td width="7%"><font color="#FFFFFF">Site Type</font></td>
+<td width="7%"><font color="#FFFFFF" >Form No</font></td>
+<td width="10%"><font color="#FFFFFF" >Issue Date</font></td>
+<td width="10%"><font color="#FFFFFF" >Expiry Date</font></td>
+
+
+</tr>
+</td>
+
+
+		</tr>
+	
+	
+
+
+	<tr align="center"  bgcolor="#3395C2"><td align="center" width="100%" colspan="9"><font color="#FFFFFF" size="3">Go To Page &nbsp;&nbsp;<select name="page_no" onchange="goback()">
+	
+	<option value="1">1</option>
+	
+	<option value="2">2</option>
+	
+	<option value="3">3</option>
+	
+	<option value="4">4</option>
+	
+	<option value="5">5</option>
+	
+	<option value="6">6</option>
+	
+	<option value="7">7</option>
+	
+	<option value="8">8</option>
+	
+	<option value="9">9</option>
+	
+	<option value="10">10</option>
+	
+	<option value="11" selected="selected">11</option>
+	</select>&nbsp;&nbsp; of &nbsp;&nbsp;10</font></td></tr>
+	</table>
+<input type="hidden" value="911" name="num_total_records">
+<input type="hidden" value="10" name="num_pages">
+<input type="hidden" value="11" name="curr_page_num">
+
+
+</center>
+
+
+</form>
+</body>
+<script language="javascript">
+
+function goback1()
+{
+document.f1.page_no.value="1";
+//alert(document.f1.page_no.value);
+document.f1.action="Approved_Manuf_Site.jsp";
+document.f1.submit();
+}
+function goback2()
+{
+document.f1.page_no.value="1";
+document.f1.srch_pattrn.value="";
+//alert(document.f1.page_no.value);
+document.f1.action="Approved_Manuf_Site.jsp";
+document.f1.submit();
+}
+</script>
