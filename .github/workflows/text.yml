@@ -1,0 +1,49 @@
+name: text
+
+# PDF text and OCR of the CDSCO documents (tools/pdf_text.py), on GitHub's runners (decision 2026-11-11). The box fetches the
+# files (no CDSCO host answers a runner) and puts them in the GitHub Releases files-NN of this repo; its push of
+# data/files.jsonl starts this workflow. 4 jobs, one shard of the files each; each commits data/text/ for its shard.
+on:
+  push:
+    branches: [main]
+    paths: ["data/files.jsonl"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: text
+  cancel-in-progress: false
+
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr > /dev/null
+          pip install -q requests
+      - name: Read the PDFs of this shard (stops taking new files after 300 minutes; the next run goes on)
+        run: python tools/pdf_text.py --shard ${{ matrix.shard }} --shards 4 --max-minutes 300
+      - name: Commit data/text/
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/text
+          git diff --cached --quiet && exit 0
+          git commit -qm "text: shard ${{ matrix.shard }} ($(date -u +%F))"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 30 + 5))
+          done
+          exit 1
