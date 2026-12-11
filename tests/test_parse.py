@@ -130,3 +130,16 @@ def test_scrub_contacts():
         == {"premises_add": "China Telephone No.: [phone] FAX: [phone]\\rX"}
     assert crawl.scrub({"premises_add": "Wervicq Sud, France, Phone number +33 (0)3 20144120, Country"})["premises_add"] \
         == "Wervicq Sud, France, Phone number [phone], Country"
+
+
+def test_approvals():
+    recs = crawl.parse_approvals((F / "approvals-2025.json").read_text(encoding="utf-8"), "2025")
+    rid, r = recs[0]
+    assert rid.startswith("appr-2025-") and len(recs) == 3
+    assert r["form_id"] == 43372 and r["man_unit_name"] == "Ajanta Pharma Limited" and r["applied_for"]
+    assert r["kind"] == "approval" and r["year"] == "2025" and r["approved"] == r["closure_date"][:10]
+    assert "<br>" in recs[2][1]["manuf_addr"]                                   # several sites, as the site gives them
+    with pytest.raises(ValueError):
+        crawl.parse_approvals('{"iTotalRecords": 5, "aaData": []}', "2025")
+    assert family.payload("approvals:2026@2026-W50") == {"kind": "approvals", "year": "2026"}
+    assert family.recent("approvals:2026") and not family.recent("approvals:2018") and family.approval_keys()[-1] == "approvals:2018"

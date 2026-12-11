@@ -1,0 +1,54 @@
+{
+ "iTotalDisplayRecords": 3,
+ "iTotalRecords": 3,
+ "aaData": [
+  {
+   "num_form_id": 43372,
+   "num_division_id": 10,
+   "num_purpose": 7,
+   "str_man_unit_name": "Ajanta Pharma Limited",
+   "str_address": "Ajanta Tower, 54-A, M Vasanji Road, , Chakala, Andheri (E), Chakala, MIDC, , Maharashtra, India, 400093",
+   "str_drug_name": "Caffaine+Paracetamol+Propyphenazone Tablets",
+   "str_pct_name": "Paracetamol, Propyphenazone And Caffeine Tablets",
+   "str_composition": "Microcrystalline Cellulose  (Avicel Ph 112) 60.0000 Milligram (Mg),Magnesium Stearate 2.0000 Milligram (Mg),Propyphenazone 150.0000 Milligram (Mg),Microcrystalline Cellulose (Avicel Ph 112) 4.6500 Milligram (Mg),Methyl Paraben 0.5000 Milligram (Mg),Sodium Starch Glycolate (Type A) 25.0000 Milligram (Mg),Croscarmellose Sodium (Ac-Di-Sol) 5.0000 Milligram (Mg),Caffeine Anhydrous 30.0000 Milligram (Mg),Propyl Paraben 0.0500 Milligram (Mg),Acetaminophen Granules Dc 90% 277.8000 Milligram (Mg),Magnesium Stearate 2.0000 Milligram (Mg),Microcrystalline Cellulose (Avicel Ph 112) 28.0000 Milligram (Mg),Colloidal Anhydrous Silica (Aerosil 200/ Cabosil M-5p) 2.0000 Milligram (Mg)",
+   "manuf_addr": "Aarti Pharmalabs Limited, Plot No. K-17/18/19, Unit-Iii  Midc Area, Tarapur, Tal & Dist. Palghar , Palghar Maharashtra India-401 506<br>Ajanta Pharma Ltd, Mirza-Palashbari Road Village Kokjhar, Kamrup (R), , Guwahati Assam India-781125<br>Granules India Limited, Plot No. 15 A 1, Ida, Phase-Iii, Jeedimetla, Quthbullapur Mandal Medchal-Malkajgiri , Medchal-Malkajgiri Telangana India-500055<br>Stellence Pharmscience Private Limited, No. 456, Road No. 3, Industrial Area Jigani , Bangaluru South Karnataka India-560105",
+   "str_dosage": "Tablets",
+   "str_indication": "It Is Indicated For Treatment Of Relieving Pain E.G. Mild To Severe Headache, Toothache,  Menstrual Discomfort, Post-Operative And Rheumatic Pain,  Pain And Fever Associated With Colds And Flu",
+   "dt_closure_dt": "31-DEC-2025",
+   "dt_closure_date": "2025-12-31T16:51:43.638",
+   "str_applied_for": "Finished Formulation"
+  },
+  {
+   "num_form_id": 42121,
+   "num_division_id": 8,
+   "num_purpose": 6,
+   "str_man_unit_name": "CliniExperts Services Private Limited",
+   "str_address": "D-701, NEW RAJPUT CGHS LTD, PLOT NO-23, SECTOR-12, DWARKA, , Delhi, India, 110078",
+   "str_drug_name": "Clostridium Botulinum Neurotoxin Type A 50 Units & 100 Units",
+   "str_pct_name": "Xeomin 50 Units & 100 Units",
+   "str_composition": "Clostridium Botulinum Neurotoxin Type A 100.0000 Units",
+   "manuf_addr": "M/S Merz Pharmaceuticals Gmbh And Co. Kgaa, Eckenheimer Landstrabe 100 , Frankfurt Frankfurt Main Germany-60318<br>M/S Merz Pharmaceuticals Gmbh And Co. Kgaa, Eckenheimer Landstrasse 100 , Frankfurt Main Frankfurt Germany-60318",
+   "str_dosage": "Lyophilized Powder for solution for injection",
+   "str_indication": "Symptomatic Treatment In Adults Of Spasticity In Lower Limb",
+   "dt_closure_dt": "31-DEC-2025",
+   "dt_closure_date": "2025-12-31T16:24:46.092",
+   "str_applied_for": "Finished Formulation"
+  },
+  {
+   "num_form_id": 43359,
+   "num_division_id": 8,
+   "num_purpose": 7,
+   "str_man_unit_name": "Eris Lifesciences Limited",
+   "str_address": "1st floor, 101,Shivarth Ambit, Opp Janvi Bunglows,, Nr Mann Party plot,  Sidhubhavan Road, Bodakdev, , Gujarat, India, 380054",
+   "str_drug_name": "Vonoprazan Tablets",
+   "str_pct_name": "Na",
+   "str_composition": "Vonoprazan Fumarate 20.0000 Milligram (Mg)",
+   "manuf_addr": "Erislifesciences Limited, Brahmaputra Indl Park Sila Ghy, Sila Guwahati Assam India-781031<br>Lee Pharma Ltd, Sy No.10/G-1, Gaddapotharam (V), Jinnaram (M), Sangareddy , Sangareddy Telangana India-502319",
+   "str_dosage": "Tablets",
+   "str_indication": "For The Treatment Of Reflux Esophagitis (Re), Treatment Of Gastric Ulcer (Gu), Treatment Of Duodenal Ulcer (Du), Prevention Of Recurrence Of Gastric Ulcer Or Duodenal Ulcer During Low-Dose Aspirin Administration, Prevention Of Recurrence Of Gastric Ulcer Or Duodenal Ulcer During Nsaids Administration, Adjunct To Helicobacter Pylori Eradication Associated With: Gastric Ulcer, Duodenal Ulcer, Gastric Malt Lymphoma, Idiopathic Thrombocytopenic Purpura, The Stomach After Endoscopic Resection Of Early-Stage Cancer, Helicobacter Pylori Gastritis",
+   "dt_closure_dt": "31-DEC-2025",
+   "dt_closure_date": "2025-12-31T15:26:07.825",
+   "str_applied_for": "Finished Formulation"
+  }
+ ]
+}

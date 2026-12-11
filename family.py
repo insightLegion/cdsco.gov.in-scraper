@@ -80,12 +80,25 @@ def payload(key):
         return {"kind": kind, "section": rest}
     if kind == "devices":
         return {"kind": kind, "list": rest}
+    if kind == "approvals":
+        return {"kind": kind, "year": rest}
     return {"kind": kind, "month": rest} if rest else {"kind": kind}
 
 
 def recent(key):
-    kind, _, month = key.partition(":")
-    return month in months(FIRST[kind])[-REREAD:]
+    kind, _, rest = key.partition(":")
+    if kind == "approvals":
+        return int(rest) >= _today.year - 1                 # this year and the last one change
+    return rest in months(FIRST[kind])[-REREAD:]
+
+
+# drugs@CDSCO (cdscoonline.gov.in/CDSCO/cdscoDrugs): approvals of drugs (bulk drugs and formulations) on SUGAM, one JSON call
+# per year of closure, first year 2018 (15 rows); 2025: 615 rows, 2026: 741 rows on 2026-12-11.
+FIRST_APPROVALS = 2018
+
+
+def approval_keys():
+    return [f"approvals:{y}" for y in range(_today.year, FIRST_APPROVALS - 1, -1)]
 
 
 PROJECTS = [
@@ -114,6 +127,19 @@ PROJECTS = [
         "items": [{"key": f"sites@{WEEK}", "payload": {"kind": "sites", "expected": 911}}],   # 911 rows on 2026-12-11
     },
 ]
+
+PROJECTS.append({
+    "name": f"{FAMILY}-drug-approvals",
+    "title": "CDSCO drug approvals (drugs@CDSCO, SUGAM): applicant, drug, composition, manufacturing sites, date",
+    "task": "crawl",
+    "target": "cdscoonline.gov.in",
+    "env": {"SITE": SITE},
+    "probe": f"{FAMILY}:cdscoonline.gov.in",
+    "proxy": "IN",
+    "unit_label": "year", "record_label": "approval",
+    "max_workers": 1, "threads": 1, "delay_ms": 2000,
+    "items": [{"key": f"{k}@{WEEK}" if recent(k) else k, "payload": payload(k)} for k in approval_keys()],
+})
 
 PROJECTS.append({
     "name": f"{FAMILY}-device-licences",

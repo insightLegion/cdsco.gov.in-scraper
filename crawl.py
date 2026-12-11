@@ -78,14 +78,32 @@ def maker_name(maker):
     return (m[1] if m else name) or None
 
 
-def parse_alerts(text, kind, month):
-    """[(record id, record)] of one month of an alert list. Every field the site gives (without its 'str_'/'dt_' prefix),
-    plus: kind, month, mfg_month, expiry_month, manufacturer_name (the text before the first comma) and manufacturer_pin.
-    ValueError when the answer is not the whole list."""
+def aa_rows(text):
+    """The rows of a DataTables answer ({"iTotalRecords": n, "aaData": [...]}). ValueError when it is not the whole list."""
     d = json.loads(text)
     rows = d.get("aaData")
     if not isinstance(rows, list) or d.get("iTotalRecords") != len(rows):
         raise ValueError(f"{len(rows or [])} rows, the site says {d.get('iTotalRecords')}")
+    return rows
+
+
+def parse_approvals(text, year):
+    """[(record id, record)] of one year of the drugs@CDSCO approvals (cdscoonline.gov.in/CDSCO/cdscoDrugs): every field
+    without its 'str_'/'dt_'/'num_' prefix, plus kind, year and approved (the ISO date of 'closure_date')."""
+    rows = aa_rows(text)
+    out = []
+    for rid, row in zip(ids(f"appr-{year}", rows), rows):
+        rec = {re.sub(r"^(str|dt|num)_", "", k): v.strip() if isinstance(v, str) else v for k, v in row.items()}
+        rec.update(kind="approval", year=year, approved=(rec.get("closure_date") or "")[:10] or None)
+        out.append((rid, rec))
+    return out
+
+
+def parse_alerts(text, kind, month):
+    """[(record id, record)] of one month of an alert list. Every field the site gives (without its 'str_'/'dt_' prefix),
+    plus: kind, month, mfg_month, expiry_month, manufacturer_name (the text before the first comma) and manufacturer_pin.
+    ValueError when the answer is not the whole list."""
+    rows = aa_rows(text)
     out = []
     for rid, row in zip(ids(f"{kind}-{month}", rows), rows):
         rec = {re.sub(r"^(str|dt)_", "", k): v.strip() if isinstance(v, str) else v for k, v in row.items()}
@@ -190,7 +208,7 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 TEL = re.compile(r"(?i)\b((?:contact number|phone number|telephone|tel|phone|ph|mobile|mob|fax)\b\.?\s*(?:no\b\.?)?\s*[:.-]?\s*)"
                  r"([+(]?\d[\d\s()./,+-]*\d)")
 PHONE = re.compile(r"(?<!\w)\+?\d[\d\s()-]{8,}\d(?!\w)")
-SCRUB = ("address", "premises_add", "premise_address", "manufactured_by")
+SCRUB = ("address", "premises_add", "premise_address", "manufactured_by", "manuf_addr")
 
 
 def _digits(s):
@@ -237,6 +255,12 @@ def read_item(hub, s, p):
         time.sleep(max(2.0, hub.settings.get("delay_ms", 0) / 1000))
         try:
             return parse_devices(decode(r.content), p["list"]) if r is not None and r.status_code == 200 else None
+        except ValueError:
+            return None
+    if p["kind"] == "approvals":
+        text = get(hub, s, f"{SITE}/loadDrugApprovals", {"searchText": "", "year": p["year"], "month": "", "drugTypeValue": ""})
+        try:
+            return None if text is None else parse_approvals(text, p["year"])
         except ValueError:
             return None
     if p["kind"] == "docs":
@@ -315,15 +339,18 @@ def path_of(out, key):
     p = family.payload(key)
     if p["kind"] == "docs":
         return out / "documents" / f"{p['section'].replace('/', '--')}.jsonl"
+    if p["kind"] == "approvals":
+        return out / "approvals" / f"{p['year']}.jsonl"
     if p["kind"] == "devices":
         return out / "devices" / p["list"]                  # a folder: one file per year of issue (GitHub's 50 MB limit)
     return out / "manufacturing-sites.jsonl" if p["kind"] == "sites" else out / p["kind"] / f"{p['month']}.jsonl"
 
 
 def todo(out):
-    """Alert months with no file yet, the last REREAD months of each list (newest first), the sites list, the device lists
-    and the document lists."""
-    return ([k for k in family.alert_keys() if family.recent(k) or not path_of(out, k).exists()] + ["sites"]
+    """Alert months and approval years with no file yet or recent (newest first), the sites list, the device lists and the
+    document lists."""
+    return ([k for k in family.alert_keys() + family.approval_keys() if family.recent(k) or not path_of(out, k).exists()]
+            + ["sites"]
             + family.device_keys() + family.doc_keys())
 
 
@@ -342,7 +369,8 @@ def github(out, keys):
             for line in tmp:
                 r = json.loads(line)
                 d = r["data"]
-                k = {"site": "sites", "doc": f"docs:{d.get('section')}", "device": f"devices:{d.get('list')}"}.get(d["kind"]) \
+                k = {"site": "sites", "doc": f"docs:{d.get('section')}", "device": f"devices:{d.get('list')}",
+                     "approval": f"approvals:{d.get('year')}"}.get(d["kind"]) \
                     or f"{d['kind']}:{d['month']}"
                 f = path_of(out, k)
                 if d["kind"] == "device":
