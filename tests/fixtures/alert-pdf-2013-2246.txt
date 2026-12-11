@@ -1,0 +1,71 @@
+                                  Drugs Alert for the Month of February, 2013
+
+
+S. No.        Name of                     Batch No./Date of              Reason for       Sample     Declared
+           Drugs/cosmetics               Manufacture/Date of              failure        Received       by
+                                       Expiry/Manufactured By                              from
+      1.      Ethambutol         Batch No – T- 964                        Does not       CDSCO,      CDTL,
+           Tablets IP 200 mg     D/Mfg. – 03/12                         conform with     West Zone   Mumbai
+                                 D/Exp. – 02/14                         respect to the
+                                                                        test for assay
+                                 Mfd. By- M/S Jackson Laboratories
+                                 Pvt. Ltd., Amritsar
+      2.        Emclox           Batch No – C124                        Assay of         CDSCO,       CDL
+            (Amoxycillin &       D/Mfg. – 07/2011                       Cloxacillin      East Zone   Kolkata
+              Cloxacillin        D/Exp. – 06/2013
+               capsules)
+                                 Mfd. By- M/S Elegant Drugs (P) Ltd.,
+                                 R. S.59/3A Chalmatti 581204
+  3            Cetirizine        Batch No – T1111060                    Description      CDSCO,       CDL
+           (Cetirizine Tablets   D/Mfg. – 11/2011                                        East Zone   Kolkata
+              I.P. 10 mg)        D/Exp. – 10/2013
+
+                                 Mfd. By- M/S Manglour Saharanpurb
+                                 Road, Mangalore- 247656, Roorkee,
+                                 Haridwar, U.K.
+  4        Ampicillin inj. IP    Batch No – ASIJI-2001                  Bacterial        CDSCO,       CDL
+              500 mg             D/Mfg. – 01/12                         Endotoxin        Sub Zone,   Kolkata
+                                 D/Exp. – 06/13                         Test             Zammu
+
+                                 Mfd. By- M/S Vivek Pharmachem (I)
+                                 Ltd., CPIP, Jammu 181133
+  5         Bigzyme Syrup        Batch No – CBL-0838                   Assay of          CDSCO,       CDL
+           (Fungal Diastase      D/Mfg. – 11/11                        Fungal            Sub Zone,   Kolkata
+             with Pepsin         D/Exp. – 01.2013                      Diastase &        Zammu
+                Syrup)                                                 Pepsin
+                                 Mfd. By- M/S Hauz Pharma Pvt. Ltd.,
+                                 SCF 311, 1st floor, Chandigarh 160101
+  6          Colsun Tablets      Batch No – ST 12279                   Dissolution       Drugs        RDTL
+                                 D/Mfg. – July, 2012                                     Control
+                         D/Exp.   – June,2014                                     Department,   Guwahati
+                                                                                  Assam
+                         Mfd. By- M/S Sun Life Sciences, 130,
+                         Kurdi, Jabrere Road, Mangalore,
+                         Roorkee, Dist. Haridwar (UK)
+7    Galpara Tablets     Batch No – TGL - 10532                  Dissolution      Drugs          RDTL
+                         D/Mfg. – June, 2010                                      Control       Guwahati
+                         D/Exp. – May, 2013                                       Department,
+                                                                                  Nagaland
+                         Mfd. By- M/S Pro Labs (P) Ltd.
+                         Roorkee, Haridwar, Uttaranchal
+8      Geenor – 400      Batch No – NR4-180                      Dissolution      Drugs          RDTL
+         Tablets         D/Mfg. – July 2012                      Assay            Control       Guwahati
+                         D/Exp. – June 2015                      (content of      Department,
+                                                                 Norfloxacin)     Assam
+                         Mfd.     By-      M/S     Ghanshyam
+                         Pharmaceuticals D-14, Rani Industrial
+                         Area, Rani- 781131, Kamrup, Assam
+9    Aardex Injections   Batch No – RD- 243                      Description      Drugs          RDTL
+                         D/Mfg. – July, 2011                     (particulate     Control       Guwahati
+                         D/Exp. – June, 2013                     matter)          Department,
+                                                                                  Arunachal
+                         Mfd. By- M/S Regain Laboratories                         Pradesh
+                         134/5, HTM Road, Ranipur Lane, Hissar
+                         - 125001
+10     Albendazole       Batch No – AL- 1062                     Disintegration   Drugs          RDTL
+        Tablets IP       D/Mfg. – May, 2012                                       Control       Guwahati
+                         D/Exp. – April, 2014                                     Department,
+                                                                                  Assam
+                         Mfd. By- M/S Mehsan Pharmaceuticals
+                         Nawapara, Azara, Guwahati- 781017,
+                         Assam

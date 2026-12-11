@@ -2,7 +2,8 @@ name: text
 
 # PDF text and OCR of the CDSCO documents (tools/pdf_text.py), on GitHub's runners (decision 2026-11-11). The box fetches the
 # files (no CDSCO host answers a runner) and puts them in the GitHub Releases files-NN of this repo; its push of
-# data/files.jsonl starts this workflow. 4 jobs, one shard of the files each; each commits data/text/ for its shard.
+# data/files.jsonl starts this workflow. 4 jobs, one shard of the files each; each commits data/text/ for its shard. Then
+# the job "tables" reads the NSQ lists before 2019 into data/nsq-pdf/.
 on:
   push:
     branches: [main]
@@ -43,6 +44,33 @@ jobs:
           git add data/text
           git diff --cached --quiet && exit 0
           git commit -qm "text: shard ${{ matrix.shard }} ($(date -u +%F))"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 30 + 5))
+          done
+          exit 1
+
+  tables:
+    # The NSQ lists before 2019 (no JSON for them) from the text of their PDFs (alert_pdfs.py): data/nsq-pdf/<YYYY-MM>.jsonl.
+    needs: text
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main                               # with the text that the shards have just pushed
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python alert_pdfs.py data/nsq-pdf
+      - name: Commit data/nsq-pdf/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nsq-pdf
+          git diff --cached --quiet && exit 0
+          git commit -qm "nsq-pdf: the lists before 2019 from their PDF text ($(date -u +%F))"
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
             sleep $((RANDOM % 30 + 5))
