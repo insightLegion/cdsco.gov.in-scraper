@@ -951,3 +951,53 @@
 {"error": "no file path (HTTP 503)", "num_id": "8301"}
 {"error": "no file path (HTTP 503)", "num_id": "8303"}
 {"error": "no file path (HTTP 503)", "num_id": "8304"}
+{"error": "no file path (HTTP 503)", "num_id": "8305"}
+{"error": "no file path (HTTP 503)", "num_id": "8403"}
+{"error": "no file path (HTTP 503)", "num_id": "8495"}
+{"error": "no file path (HTTP 503)", "num_id": "8496"}
+{"error": "no file path (HTTP 503)", "num_id": "8583"}
+{"error": "no file path (HTTP 503)", "num_id": "8591"}
+{"error": "no file path (HTTP 503)", "num_id": "8593"}
+{"error": "no file path (HTTP 503)", "num_id": "8594"}
+{"error": "no file path (HTTP 503)", "num_id": "8596"}
+{"error": "no file path (HTTP 503)", "num_id": "8602"}
+{"error": "no file path (HTTP 503)", "num_id": "8631"}
+{"error": "no file path (HTTP 503)", "num_id": "8659"}
+{"asset": "8661.pdf", "bytes": 2259122, "ext": "pdf", "fetched": "2026-12-11T08:34:25Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0001%20-Teva%20API.pdf", "last_modified": "Mon, 30 Jun 2025 05:02:35 GMT", "num_id": "8661", "sha256": "c83b6b6c3579f30acc366816c72ed88cfba9e94d068b1c7a65d8032f42a0f1b6", "tag": "files-08"}
+{"asset": "8668.pdf", "bytes": 1945687, "ext": "pdf", "fetched": "2026-12-11T08:34:30Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0475%20-Neuland%20(2).pdf", "last_modified": "Thu, 11 Jul 2024 07:18:02 GMT", "num_id": "8668", "sha256": "80cf3863996d4223d7dac50bddbac49dc14d1d6567dceab1d3c4d709818f0467", "tag": "files-08"}
+{"asset": "8729.pdf", "bytes": 2614120, "ext": "pdf", "fetched": "2026-12-11T08:34:34Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0215%20-Wanbury%20(1).pdf", "last_modified": "Thu, 11 Jul 2024 07:18:07 GMT", "num_id": "8729", "sha256": "12b8d5648bac77aaf2dffb70102dea6281b22f637eb21549763b5899ff5be4ba", "tag": "files-08"}
+{"asset": "8731.pdf", "bytes": 797129, "ext": "pdf", "fetched": "2026-12-11T08:34:39Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0231%20-Tyche.pdf", "last_modified": "Fri, 08 Aug 2025 05:57:32 GMT", "num_id": "8731", "sha256": "1e4edbe6ff52874640a86a0463849c930a546ca24f1168e47b62c657df78da5b", "tag": "files-08"}
+{"asset": "8777.pdf", "bytes": 2396033, "ext": "pdf", "fetched": "2026-12-11T08:34:45Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0432%20-Gangwal%20Amended.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:16 GMT", "num_id": "8777", "sha256": "1b078e7b8583dce542f830628d6335c86d2aa4448551f67fe644bc39ef847db4", "tag": "files-08"}
+{"asset": "8785.pdf", "bytes": 1603072, "ext": "pdf", "fetched": "2026-12-11T08:34:50Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0020%20-Synthokem.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:17 GMT", "num_id": "8785", "sha256": "082e12eeda671a3e184db52482aa6c2ecaaef685d7a447bf1166e5d3bfbd7e9e", "tag": "files-08"}
+{"asset": "8801.pdf", "bytes": 1424569, "ext": "pdf", "fetched": "2026-12-11T08:34:57Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0231%20-Tyche%20A3.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:19 GMT", "num_id": "8801", "sha256": "99ee276e34c3edc4745a15d19e0a523fc0d12bbb8c40cb379968c6ecb1f95111", "tag": "files-08"}
+{"asset": "8857.pdf", "bytes": 2220686, "ext": "pdf", "fetched": "2026-12-11T08:35:04Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC0026%20-Therapiva.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:26 GMT", "num_id": "8857", "sha256": "943f56f3b22f18548ed2e9c55661cc1a5d012e6846c86e599f191be0c11c633d", "tag": "files-08"}
+{"asset": "8884.pdf", "bytes": 1634758, "ext": "pdf", "fetched": "2026-12-11T08:35:10Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0258%20-Anphar.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:27 GMT", "num_id": "8884", "sha256": "f77c9f93d14dc518753a2db4cce0948defa0a435c2e892f84764606c1a3bc0ea", "tag": "files-08"}
+{"asset": "8956.pdf", "bytes": 1655760, "ext": "pdf", "fetched": "2026-12-11T08:35:16Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0534%20-Orex%20Pharma.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:32 GMT", "num_id": "8956", "sha256": "baa51caee9f5665a075eba9db63f61b141773ea0bc3e4e14e282f57db0b231c2", "tag": "files-08"}
+{"asset": "8957.pdf", "bytes": 2273981, "ext": "pdf", "fetched": "2026-12-11T08:35:22Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0198%20-Reliance.pdf", "last_modified": "Thu, 11 Jul 2024 07:15:51 GMT", "num_id": "8957", "sha256": "117e2927dd7d6a2be94f29ce0bcf9cb50939e093f3515046de2680afcbcf9b7f", "tag": "files-08"}
+{"asset": "8989.pdf", "bytes": 2169010, "ext": "pdf", "fetched": "2026-12-11T08:35:28Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0184%20-Veer%20Chemie.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:35 GMT", "num_id": "8989", "sha256": "8ba08c8cbf6554227e9ec81915b956337a1877da3af3c0a175e6b23c59075f5b", "tag": "files-08"}
+{"asset": "8999.pdf", "bytes": 2772470, "ext": "pdf", "fetched": "2026-12-11T08:35:35Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0008%20-Akums.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:37 GMT", "num_id": "8999", "sha256": "ba3cdcad52f4c650170eafefc9be3294df27fb3e911a9e195dcadacdcaa3c278", "tag": "files-08"}
+{"asset": "9033.pdf", "bytes": 1551190, "ext": "pdf", "fetched": "2026-12-11T08:35:41Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0252%20-Aarti%20Drugs.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:38 GMT", "num_id": "9033", "sha256": "63dd9a373a59eaabb7e4b98d444ea1e51f97a3bab7dbab198908ff446c7496f9", "tag": "files-09"}
+{"asset": "9060.pdf", "bytes": 945069, "ext": "pdf", "fetched": "2026-12-11T08:35:48Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0340%20-BDR.pdf", "last_modified": "Fri, 12 Dec 2025 06:31:53 GMT", "num_id": "9060", "sha256": "a9f9c539ff55a2321c1a73ccdac5dc265edddc12671ad7bde7771cf5e5018db5", "tag": "files-09"}
+{"asset": "9069.pdf", "bytes": 1401188, "ext": "pdf", "fetched": "2026-12-11T08:35:54Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0491%20-Fleming%20A3.pdf", "last_modified": "Thu, 11 Jul 2024 07:18:43 GMT", "num_id": "9069", "sha256": "ddb6e1cf50027875cfe710c23dc967ab2c953328989afd5aea4feda13223e9b8", "tag": "files-09"}
+{"asset": "9070.pdf", "bytes": 2263385, "ext": "pdf", "fetched": "2026-12-11T08:36:00Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadInternationalCell/WC%20-0390%20-Dr.%20Reddy%20A3-4.pdf", "last_modified": "Thu, 11 Jul 2024 07:17:24 GMT", "num_id": "9070", "sha256": "a4d30a8f2baefeb3070295db281a4b8b9596b60541b08379ec5b3d49ab2da4e7", "tag": "files-09"}
+{"error": "no file path (HTTP 503)", "num_id": "9075"}
+{"error": "no file path (HTTP 503)", "num_id": "9153"}
+{"error": "no file path (HTTP 503)", "num_id": "9179"}
+{"error": "no file path (HTTP 503)", "num_id": "9182"}
+{"error": "no file path (HTTP 503)", "num_id": "9212"}
+{"error": "no file path (HTTP 503)", "num_id": "9471"}
+{"error": "no file path (HTTP 503)", "num_id": "9641"}
+{"error": "no file path (HTTP 503)", "num_id": "9673"}
+{"error": "no file path (HTTP 503)", "num_id": "9674"}
+{"error": "no file path (HTTP 503)", "num_id": "9676"}
+{"error": "no file path (HTTP 503)", "num_id": "9740"}
+{"error": "no file path (HTTP 503)", "num_id": "9742"}
+{"error": "no file path (HTTP 503)", "num_id": "9745"}
+{"error": "no file path (HTTP 503)", "num_id": "9746"}
+{"error": "no file path (HTTP 503)", "num_id": "9770"}
+{"error": "no file path (HTTP 503)", "num_id": "9776"}
+{"error": "no file path (HTTP 503)", "num_id": "9777"}
+{"error": "no file path (HTTP 503)", "num_id": "9823"}
+{"error": "no file path (HTTP 503)", "num_id": "9835"}
+{"error": "no file path (HTTP 503)", "num_id": "9838"}
+{"error": "no file path (HTTP 503)", "num_id": "9862"}
