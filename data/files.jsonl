@@ -1601,3 +1601,53 @@
 {"error": "no file path (HTTP 503)", "num_id": "3414"}
 {"error": "no file path (HTTP 503)", "num_id": "3416"}
 {"error": "no file path (HTTP 503)", "num_id": "3417"}
+{"error": "no file path (HTTP 503)", "num_id": "3418"}
+{"error": "no file path (HTTP 503)", "num_id": "3419"}
+{"error": "no file path (HTTP 503)", "num_id": "3420"}
+{"error": "no file path (HTTP 503)", "num_id": "3422"}
+{"error": "no file path (HTTP 503)", "num_id": "3423"}
+{"error": "no file path (HTTP 503)", "num_id": "37"}
+{"error": "no file path (HTTP 503)", "num_id": "4097"}
+{"error": "no file path (HTTP 503)", "num_id": "4144"}
+{"error": "no file path (HTTP 503)", "num_id": "4153"}
+{"error": "no file path (HTTP 503)", "num_id": "4275"}
+{"error": "no file path (HTTP 503)", "num_id": "4276"}
+{"error": "no file path (HTTP 503)", "num_id": "4507"}
+{"error": "no file path (HTTP 503)", "num_id": "464"}
+{"error": "no file path (HTTP 503)", "num_id": "4850"}
+{"error": "no file path (HTTP 503)", "num_id": "4978"}
+{"error": "no file path (HTTP 503)", "num_id": "5197"}
+{"error": "no file path (HTTP 503)", "num_id": "5868"}
+{"error": "no file path (HTTP 503)", "num_id": "6420"}
+{"error": "no file path (HTTP 503)", "num_id": "6919"}
+{"error": "no file path (HTTP 503)", "num_id": "704"}
+{"error": "no file path (HTTP 503)", "num_id": "71"}
+{"error": "no file path (HTTP 503)", "num_id": "7145"}
+{"error": "no file path (HTTP 503)", "num_id": "7364"}
+{"error": "no file path (HTTP 503)", "num_id": "7495"}
+{"error": "no file path (HTTP 503)", "num_id": "7572"}
+{"error": "no file path (HTTP 503)", "num_id": "1689"}
+{"error": "no file path (HTTP 503)", "num_id": "1690"}
+{"error": "no file path (HTTP 503)", "num_id": "1691"}
+{"error": "no file path (HTTP 503)", "num_id": "4285"}
+{"error": "no file path (HTTP 503)", "num_id": "4286"}
+{"error": "no file path (HTTP 503)", "num_id": "4287"}
+{"error": "no file path (HTTP 503)", "num_id": "10008"}
+{"error": "no file path (HTTP 503)", "num_id": "10023"}
+{"error": "no file path (HTTP 503)", "num_id": "10031"}
+{"error": "no file path (HTTP 503)", "num_id": "10328"}
+{"error": "no file path (HTTP 503)", "num_id": "10511"}
+{"error": "no file path (HTTP 503)", "num_id": "10573"}
+{"asset": "10575.pdf", "bytes": 232039, "ext": "pdf", "fetched": "2026-12-11T09:06:33Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/12.10.2023.pdf", "last_modified": "Thu, 11 Jul 2024 08:12:43 GMT", "num_id": "10575", "sha256": "361ff9e509bdaadef815a2dcbe7255e688ab9f504037bd3f1057d35c852c5537", "tag": "files-10"}
+{"asset": "10811.pdf", "bytes": 3756258, "ext": "pdf", "fetched": "2026-12-11T09:06:39Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/1janLaunch%20of%20NSWS%20portal.pdf", "last_modified": "Thu, 11 Jul 2024 08:12:52 GMT", "num_id": "10811", "sha256": "f0372b805aab4d88d00663c879536e857c3219045840e66361ec19ac4b109ca3", "tag": "files-10"}
+{"asset": "10929.pdf", "bytes": 311843, "ext": "pdf", "fetched": "2026-12-11T09:06:43Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Neutral%20codemd.pdf", "last_modified": "Thu, 11 Jul 2024 08:12:53 GMT", "num_id": "10929", "sha256": "90f84175b3805af64334af5c71c3d9b9de40920e9d08b8b708a8b67d591689a3", "tag": "files-10"}
+{"asset": "11072.pdf", "bytes": 396836, "ext": "pdf", "fetched": "2026-12-11T09:06:47Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Notice%20to%20All%20stakeholders%20for%20Strengtheni.pdf", "last_modified": "Thu, 11 Jul 2024 08:12:53 GMT", "num_id": "11072", "sha256": "a9a4ef11f63962f9b0193b24f5af5240b6e1af474da66fc0f36064d7412a22b7", "tag": "files-11"}
+{"asset": "11318.pdf", "bytes": 438425, "ext": "pdf", "fetched": "2026-12-11T09:06:52Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Circular%202md.pdf", "last_modified": "Thu, 11 Jul 2024 08:12:54 GMT", "num_id": "11318", "sha256": "0cd60a1a44a15c8ba1935219cc34c0c5b75243a37a5388e04f228b44dabbe44a", "tag": "files-11"}
+{"asset": "11479.pdf", "bytes": 1550660, "ext": "pdf", "fetched": "2026-12-11T09:06:57Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadNewsFiles/PGIMER%20SEMINAR%20BROCHURE%20-%2018.7.2024-1.pdf", "last_modified": "Mon, 29 Jul 2024 07:11:26 GMT", "num_id": "11479", "sha256": "05092a1cce92cffece4fa65d859df51554bdb62fa47ec0ccd79698a5aa8887dc", "tag": "files-11"}
+{"asset": "12045.pdf", "bytes": 671195, "ext": "pdf", "fetched": "2026-12-11T09:07:01Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/MEDICAL%20DEVICE%20ADVERSE.pdf", "last_modified": "Tue, 08 Oct 2024 07:32:04 GMT", "num_id": "12045", "sha256": "7859f5e71c9c5b46f1575707029a10295435230cd96464a177cab6481293f5f0", "tag": "files-12"}
+{"asset": "12342.pdf", "bytes": 3097076, "ext": "pdf", "fetched": "2026-12-11T09:07:06Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/dated%2006%2001%202025%20for%20stakeholder%20comments.pdf", "last_modified": "Mon, 06 Jan 2025 12:24:28 GMT", "num_id": "12342", "sha256": "aa9933e418504d985843fcbe9614e06a689e7e014ede31407b823775f09f3cfb", "tag": "files-12"}
+{"asset": "12623.pdf", "bytes": 1065502, "ext": "pdf", "fetched": "2026-12-11T09:07:10Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Updation%20of%20exisiting%20risk%20based%20classification%20list%20Cardiovasc%2001%2004%202025.pdf", "last_modified": "Tue, 01 Apr 2025 11:19:01 GMT", "num_id": "12623", "sha256": "272286fc14d5f191b4ea021d30698bfef740599fecfbfe7dac02bd98ec5c4fdc", "tag": "files-12"}
+{"asset": "12640.pdf", "bytes": 313366, "ext": "pdf", "fetched": "2026-12-11T09:07:15Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/MSC%20and%20NCC%20for%20Medical%20Devices.pdf", "last_modified": "Wed, 09 Apr 2025 16:55:52 GMT", "num_id": "12640", "sha256": "9f02a55c8afe6c16219ed64968148efa9451773eadf358c748be76e11172e883", "tag": "files-12"}
+{"asset": "12641.pdf", "bytes": 413131, "ext": "pdf", "fetched": "2026-12-11T09:07:19Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Public%20notice%20for%20Neutral%20code.pdf", "last_modified": "Wed, 09 Apr 2025 16:57:32 GMT", "num_id": "12641", "sha256": "bb964ecb5553a15a7d3ed8a20e203470db1a8c2b64ead66329fa6549b3350371", "tag": "files-12"}
+{"asset": "12647.pdf", "bytes": 345490, "ext": "pdf", "fetched": "2026-12-11T09:07:24Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Public%20Notice9ap.pdf", "last_modified": "Wed, 16 Apr 2025 02:14:46 GMT", "num_id": "12647", "sha256": "44683d8797ff9996aa506ad0073d611780debfd4700bcba90fe0f824cc745fc4", "tag": "files-12"}
+{"asset": "12849.pdf", "bytes": 729305, "ext": "pdf", "fetched": "2026-12-11T09:07:28Z", "file_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Letter%20dated%2024.06.2025md.pdf", "last_modified": "Tue, 24 Jun 2025 14:03:27 GMT", "num_id": "12849", "sha256": "d5d2982f7814ab09b765d037dfff529c0d452182aef4a901be9ccbd8da8eba01", "tag": "files-12"}
