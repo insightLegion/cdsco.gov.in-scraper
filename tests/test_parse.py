@@ -81,3 +81,19 @@ def test_maker_name():
     assert crawl.maker_name("M/s. Sun Pharma Laboratories Limited Unit II, Sikkim") == "Sun Pharma Laboratories Limited"
     assert crawl.maker_name("JPEE Drugs ,Plot No-53, Sector 6-A, SIDCUL, Haridwar") == "JPEE Drugs"
     assert crawl.maker_name("") is None
+
+
+def docs(name):
+    return crawl.parse_docs((F / name).read_text(encoding="utf-8"), "S")
+
+
+def test_document_tables():
+    a = docs("docs-alerts.html")
+    assert [r for r, _ in a] == ["doc-14686", "doc-13487"]                     # the site's own num_id (base64 in the link)
+    assert a[0][1]["release"] == "2026-09-18" and a[0][1]["size_kb"] == 337.0 and a[0][1]["title"].startswith("LIST OF")
+    wc = docs("docs-wc.html")[0][1]
+    assert wc["wc_number"] == "WC-0358" and wc["products"] == "Ranolazine IH and 7 items" and wc["release"] == "2026-12-04"
+    assert wc["size_kb"] == 1966.1                                              # 1.92 MB
+    d = docs("docs-documents.html")                                             # its second header does not fit the rows
+    assert [r["title"] for _, r in d[2:]] == ["Typhoid and Paratyphoid A Conjugate Vaccine (Bivalent).", "Zenagamtide"]
+    assert d[0][1]["table"] == "Minutes of Meeting SLC(LT)" and d[2][1]["size_kb"] == 382.0

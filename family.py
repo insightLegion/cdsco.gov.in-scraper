@@ -38,10 +38,36 @@ def alert_keys():
     return [f"{kind}:{m}" for kind, first in FIRST.items() for m in reversed(months(first))]
 
 
+# cdsco.gov.in section pages with document tables (path after /opencms/opencms/en/), in the order their files are fetched:
+# alerts, export certificates (WC), approvals, devices, then notices and rules. Pages that repeat another page are left out.
+DOC_SECTIONS = [
+    "Notifications/Alerts", "Latest-Alerts", "International-cell1", "Drugs/New-Drugs", "Drugs/FDC",
+    "Drugs/Subsequent-New-Drugs", "biologicals", "biologicals/Vaccines", "biologicals/Blood-Products", "biologicals/rDNA",
+    "biologicals/Anti-Sera", "Departments/Headquarters/imports", "Cosmetics/cosmetics", "Central-Licences-Approving-Authority",
+    "Medical-Device-Diagnostics/Medical-Device-Diagnostics", "Medical-Device-Diagnostics/InVitro-Diagnostics",
+    "Clinical-Trial/Global-Clinical-Trial", "Clinical-Trial/Ethics-Committee", "bioequi_bioavail", "BloodCentre",
+    "Notifications/documents", "Notifications/Public-Notices", "Latest-Public-Notices", "Notifications/Circulars",
+    "Latest-Circulars", "Notifications/Gazette-Notifications", "Notifications/Adverse-Drug-Reaction-related-Notifications",
+    "Notifications/Archive", "Notifications/page", "Notifications/Prescribing-Information", "Post-Marketing-DSM", "PvPI",
+    "Aayush", "Acts-and-rules/Guidance-documents", "Acts-and-rules/New-Drugs", "Acts-and-rules/Drugs-Rules",
+    "Acts-and-rules/Medical-Devices-Rules", "Acts-and-rules/Cosmetics-Rules", "Acts-and-rules/Drugs-and-Cosmetics-Act",
+    # staff and office pages: their lists are kept, their files are not fetched (FILES_SKIP)
+    "About-us/Seniority-List", "Notifications/Vacancy", "Training-cell", "Achievements", "PRO", "Legal-cell",
+]
+FILES_SKIP = {"About-us/Seniority-List", "Notifications/Vacancy", "Training-cell", "Achievements", "PRO", "Legal-cell"}
+
+
+def doc_keys():
+    return [f"docs:{s}" for s in DOC_SECTIONS]
+
+
 def payload(key):
-    """'nsq:2026-10' -> {'kind': 'nsq', 'month': '2026-10'}; 'sites' -> {'kind': 'sites'}. A week suffix is ignored."""
-    kind, _, month = key.split("@")[0].partition(":")
-    return {"kind": kind, "month": month} if month else {"kind": kind}
+    """'nsq:2026-10' -> {'kind': 'nsq', 'month': '2026-10'}; 'sites' -> {'kind': 'sites'};
+    'docs:Notifications/Alerts' -> {'kind': 'docs', 'section': 'Notifications/Alerts'}. A week suffix is ignored."""
+    kind, _, rest = key.split("@")[0].partition(":")
+    if kind == "docs":
+        return {"kind": kind, "section": rest}
+    return {"kind": kind, "month": rest} if rest else {"kind": kind}
 
 
 def recent(key):
@@ -76,5 +102,21 @@ PROJECTS = [
     },
 ]
 
+PROJECTS.append({
+    "name": f"{FAMILY}-documents",
+    "title": "CDSCO documents: alerts, export certificates (WC), approvals, notices and rules listed on cdsco.gov.in",
+    "task": "crawl",
+    "target": "cdsco.gov.in",
+    "env": {"SITE": SITE},
+    "probe": f"{FAMILY}:cdsco.gov.in",
+    "proxy": "IN",
+    "unit_label": "section", "record_label": "document",
+    "max_workers": 1, "threads": 1, "delay_ms": 2000,
+    # shortcut: the pool task lists the documents only; their files are fetched by tools/fetch_files.py (GitHub mode).
+    # Move the download and the text into the task (hub.upload_many) when the family is on the hub.
+    "items": [{"key": f"{k}@{WEEK}", "payload": payload(k)} for k in doc_keys()],
+})
+
 # a small JSON call of the same viewer: ["2019","2020",...]
-PROBES = [{"name": f"{FAMILY}:cdscoonline.gov.in", "url": f"{SITE}/reportingYears?tab=nsq", "expect": "2019"}]
+PROBES = [{"name": f"{FAMILY}:cdscoonline.gov.in", "url": f"{SITE}/reportingYears?tab=nsq", "expect": "2019"},
+          {"name": f"{FAMILY}:cdsco.gov.in", "url": "https://cdsco.gov.in/opencms/opencms/en/Latest-Alerts/", "expect": "Alert"}]

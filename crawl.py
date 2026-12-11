@@ -3,13 +3,16 @@
 Queue items (family.py):
   {"kind": "nsq" | "spurious", "month": "YYYY-MM"}   one GET of the viewer's JSON list for that month; one record per sample
   {"kind": "sites"}                                   every page of the approved manufacturing sites list; one record per row
+  {"kind": "docs", "section": "Notifications/Alerts"} one cdsco.gov.in section page; one record per listed document
 An item stores its records only when the whole list loaded (the count the site gives = the rows read).
 
   python crawl.py                          pool task: the hub gives the items
   python crawl.py --local [KEY ...]        no hub: records to stdout. KEY: nsq:2026-10, spurious:2026-09, sites
-  python crawl.py --github OUT [KEY ...]   no hub: records to OUT/<kind>/<month>.jsonl and OUT/manufacturing-sites.jsonl.
-                                           Without KEY: months with no file yet, the last REREAD months, and the sites list.
+  python crawl.py --github OUT [KEY ...]   no hub: records to OUT/<kind>/<month>.jsonl, OUT/manufacturing-sites.jsonl and
+                                           OUT/documents/<section with -- for />.jsonl. Without KEY: months with no file
+                                           yet, the last REREAD months, the sites list and every document section.
 """
+import base64
 import hashlib
 import html
 import json
@@ -108,6 +111,61 @@ def parse_sites(page):
     return rows, num("num_total_records"), num("num_pages")
 
 
+DOC_SITE = "https://cdsco.gov.in"
+DOC_LINK = re.compile(r"download_file\w*\.jsp\?num_id=([A-Za-z0-9+/=%]+)")
+
+
+def snake(s):
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_") or "col"
+
+
+def iso_any(v):
+    """'2025-Aug-28' or '2026-12-04 00:00:00.0' -> ISO date; None for anything else."""
+    m = re.match(r"\s*(\d{4})-([A-Za-z]{3}|\d{2})-(\d{2})", v or "")
+    if not m:
+        return None
+    mon = m[2] if m[2].isdigit() else (f"{MONTHS.index(m[2].title()) + 1:02d}" if m[2].title() in MONTHS else None)
+    return f"{m[1]}-{mon}-{m[3]}" if mon else None
+
+
+def size_kb(v):
+    """'1842 KB', '4796kb', '1.92 MB' -> KB as a number; None for anything else."""
+    m = re.search(r"([\d.]+)\s*([KkMm])[Bb]", v or "")
+    return round(float(m[1]) * (1024 if m[2] in "Mm" else 1), 1) if m else None
+
+
+def parse_docs(page, section):
+    """[(record id, record)] of the document tables of one cdsco.gov.in section page. Each table has its own header row
+    (S.no, Title, Release Date, Download Pdf, Pdf Size; or WC Number, Company Name, Products, ...). Every column is kept,
+    named from its header; added: section, num_id (the site's document id), url, release (ISO date), size_kb."""
+    out = []
+    for table in re.findall(r"<table\b.*?</table>", page, re.S | re.I):
+        name = re.search(r'<table\b[^>]*summary="([^"]+)"', table, re.I)
+        head = [snake(" ".join(html.unescape(re.sub(r"<[^>]+>", " ", h)).split()))
+                for h in re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S | re.I)]
+        for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S | re.I):
+            link = DOC_LINK.search(tr)
+            if not link:
+                continue
+            cells = [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", c)).split())
+                     for c in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+            if len(head) == len(cells):
+                rec = {k: v for k, v in zip(head, cells) if k not in ("s_no", "download_pdf") and v}
+            else:                                   # the header does not fit the rows (Notifications/documents): read by look
+                rest = [c for c in cells[1:] if c and size_kb(c) is None and iso_any(c) is None]
+                rec = {"title": rest[0]} if rest else {}
+                rec.update({"release_date": c for c in cells if iso_any(c)} | {"pdf_size": c for c in cells if size_kb(c)})
+            if name:
+                rec["table"] = html.unescape(name[1])
+            num = base64.b64decode(requests.utils.unquote(link[1]) + "==").decode("ascii", "replace")
+            date = next((v for k, v in rec.items() if "date" in k), None)
+            size = next((v for k, v in rec.items() if "size" in k), None)
+            rec.update(kind="doc", section=section, num_id=num, release=iso_any(date), size_kb=size_kb(size),
+                       url=f"{DOC_SITE}/opencms/opencms/system/modules/CDSCO.WEB/elements/{link[0]}")
+            out.append((f"doc-{num}", rec))
+    return out
+
+
 def site_record(row):
     """A row of the sites list without its running number, plus ISO dates, state and district (the two address parts
     before 'India')."""
@@ -128,6 +186,9 @@ def get(hub, s, url, params):
 
 def read_item(hub, s, p):
     """[(record id, record)] of one queue item, or None when a page did not load or the list is not whole."""
+    if p["kind"] == "docs":
+        page = get(hub, s, f"{DOC_SITE}/opencms/opencms/en/{p['section']}/", {})
+        return None if page is None else parse_docs(page, p["section"])
     if p["kind"] == "sites":
         url = SITE + SITES_PAGE
         page = get(hub, s, url, {"srch_pattrn": "", "page_no": 1})
@@ -199,12 +260,14 @@ def items(keys):
 
 def path_of(out, key):
     p = family.payload(key)
+    if p["kind"] == "docs":
+        return out / "documents" / f"{p['section'].replace('/', '--')}.jsonl"
     return out / "manufacturing-sites.jsonl" if p["kind"] == "sites" else out / p["kind"] / f"{p['month']}.jsonl"
 
 
 def todo(out):
     """Alert months with no file yet, the last REREAD months of each list, and the sites list; newest month first."""
-    return [k for k in family.alert_keys() if family.recent(k) or not path_of(out, k).exists()] + ["sites"]
+    return [k for k in family.alert_keys() if family.recent(k) or not path_of(out, k).exists()] + ["sites"] + family.doc_keys()
 
 
 def github(out, keys):
@@ -221,7 +284,8 @@ def github(out, keys):
             by_file = {}
             for line in tmp:
                 r = json.loads(line)
-                k = "sites" if r["data"]["kind"] == "site" else f"{r['data']['kind']}:{r['data']['month']}"
+                d = r["data"]
+                k = {"site": "sites", "doc": f"docs:{d.get('section')}"}.get(d["kind"]) or f"{d['kind']}:{d['month']}"
                 by_file.setdefault(path_of(out, k), []).append({"id": r["record_id"], **r["data"]})
             for k in hub.done:
                 f = path_of(out, k)
