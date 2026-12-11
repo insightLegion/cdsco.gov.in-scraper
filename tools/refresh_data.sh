@@ -3,7 +3,7 @@
 # (~/work/cdsco-fetch): it pulls, commits and pushes. Weekly from cron:
 #   17 3 * * 1 flock -n /tmp/cdsco-refresh.lock $HOME/work/cdsco-fetch/tools/refresh_data.sh >> $HOME/cdsco-files/refresh.log 2>&1
 # Reads what is due into data/ (new and recent months and years, sites, device lists, document lists), fetches the files of
-# new documents, then pushes. The whole device rows (with phone numbers) go to the bucket, not to the repo.
+# new documents, then pushes. The files and the whole device rows (with phone numbers) go to the bucket too.
 # A 403 or 429 from the site writes $FILES/STOP and later runs do nothing until a person checks the site and removes it.
 set -e
 CODE=$(cd "$(dirname "$0")/.." && pwd)
@@ -30,4 +30,4 @@ if [ ! -e "$FILES/STOP" ]; then                     # files of new documents, to
     echo "$out" | tail -2
     if echo "$out" | grep -q "^stop: HTTP"; then echo "$out" | grep "^stop: HTTP" > "$FILES/STOP"; fi
 fi
-mybucket sync "$FILES/devices-raw" cdsco/devices-raw > /dev/null
+mybucket sync "$FILES" cdsco > /dev/null                 # the files, device answers and logs (bucket rule)
