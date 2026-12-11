@@ -23,7 +23,15 @@ jobs:
       - run: pip install -q -r requirements.txt pytest "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"
       - name: Parsing tests
         run: python -m pytest tests -q
+      # cdscoonline.gov.in does not answer GitHub's runners (timeouts, 2026-12-11); the pool reaches it through the hub's Indian
+      # proxies (proxy="IN"). Here scrape-check runs only when the site answers; else run it on the box: scrape-check --items 4
+      - name: Does the site answer this runner?
+        id: reach
+        run: |
+          if curl -s -o /dev/null -m 20 "https://cdscoonline.gov.in/CDSCO/reportingYears?tab=nsq"; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::cdscoonline.gov.in does not answer this runner: scrape-check skipped (run it on the box)"; fi
       - name: scrape-check (local stand-in hub, 4 real items; the newest months can have no alerts yet)
+        if: steps.reach.outputs.ok == '1'
         run: scrape-check --items 4
       - uses: actions/upload-artifact@v6
         if: ${{ always() }}
